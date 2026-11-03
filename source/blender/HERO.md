@@ -29,3 +29,19 @@ Depuis la racine du dépôt :
 Pour calculer les images dans un dossier de travail avant remplacement de la séquence du site, définir `HERO_RENDER_DIR`.
 
 32 WebP RGBA, 896 × 1344, Cycles 96 échantillons, qualité WebP 93. Le rendu reste transparent : le fond du site est conservé. Les poses couvrent les images 1 à 40 de Blender. Au scroll descendant, le volet avant de la bélière pivote et le 93 descend ; le scroll montant inverse la séquence. Le mode mouvement réduit conserve la pose fermée.
+
+## Boucles resserrées — 3 novembre 2026
+
+La photo fournie sert de référence au **motif des boucles uniquement** : le tracé en U reste celui de la version approuvée. `reshape_chain_reference.py` ouvre une copie de la V2 et remplace seulement les maillons, leur pavage et leurs griffes avec les mêmes matériaux. Le pas passe de 0,19 à 0,145 ; les anneaux sont plus compacts et imbriqués. Le 93, la bélière, leurs pierres, leurs animations, la caméra et les lumières ne sont pas reconstruits.
+
+Source : `themiddleman21-93-hero-reference.blend`. Pour reproduire :
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background source/blender/themiddleman21-93-hero-v2.blend --python source/blender/reshape_chain_reference.py
+/Applications/Blender.app/Contents/MacOS/Blender --background source/blender/themiddleman21-93-hero-reference.blend --python source/blender/render_hero_sequence.py
+```
+
+La comparaison des géométries hors chaîne, des matériaux, de la caméra, des lumières et des transformations animées sur les 40 poses a confirmé leur conservation. L’image de campagne par défaut reste inchangée.
+
+## Modèle de boucles validé
+Le modèle `themiddleman21-93-chain-study.blend`, reconstruit par `build_chain_study.py`, et le rendu `previews/approved-chain.png` ont été validés le 3 novembre. Maillons aplatis diagonaux, vrillés individuellement, espacés de 0,265. Ce modèle remplace l’étude de boucles compactes. Le tracé, le pendentif et les matériaux sont conservés.
