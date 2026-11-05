@@ -275,3 +275,13 @@ La proposition 1 est retenue : « Votre histoire. Une pièce à part. », centr�
 
 ### Police du titre du hero
 Le titre « Ce qui vous appartient. » utilise Syne Regular (400), auto-hébergée avec sa licence SIL OFL. Les tailles responsive et les animations existantes sont conservées. Les autres titres restent en Instrument Serif.
+
+
+### Motif des boucles — 3 novembre 2026
+Boucles torsadées resserrées et plus imbriquées d’après la photo fournie. Le tracé en U et le cadrage sont conservés, conformément à la correction utilisateur. Le pendentif 93, la bélière, leurs matériaux et leur animation sont inchangés. Les 32 rendus WebP transparents de l’aperçu Blender ont été recalculés.
+
+### Entrée du collier Blender : assemblage
+La version Blender construit ses maillons simultanément à gauche et à droite, puis révèle la bélière et le pendentif 93, sans balancement. Les textes arrivent à la fin de la construction. Interpolation des rendus transparents pour une lecture fluide, passage à la pose complète au scroll ou en mouvement réduit. La séquence au scroll utilise les boucles validées. La version image par défaut conserve une entrée sobre en fondu.
+
+### Assemblage magnétique — 4 novembre 2026
+Entrée Blender accélérée à 1,65 seconde avec 50 poses, arrivée latérale et rotation des maillons par paires, puis bélière et 93 avec amorti. Les textes apparaissent dès 1,2 seconde.

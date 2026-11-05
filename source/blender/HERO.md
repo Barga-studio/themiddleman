@@ -45,3 +45,11 @@ La comparaison des géométries hors chaîne, des matériaux, de la caméra, des
 
 ## Modèle de boucles validé
 Le modèle `themiddleman21-93-chain-study.blend`, reconstruit par `build_chain_study.py`, et le rendu `previews/approved-chain.png` ont été validés le 3 novembre. Maillons aplatis diagonaux, vrillés individuellement, espacés de 0,265. Ce modèle remplace l’étude de boucles compactes. Le tracé, le pendentif et les matériaux sont conservés.
+
+## Entrée : construction du collier
+`render_assembly.py` charge le modèle de boucles validé et sépare le pavage par maillon sans changer la géométrie. Les maillons gauche/droite se construisent simultanément du haut vers le centre, puis la bélière et le 93 apparaissent. La scène dédiée est `themiddleman21-93-assembly.blend` ; 50 poses WebP transparentes sont interpolées dans `hero-assembly.js` sur 1,65 seconde. Le modèle de référence reste distinct de cette scène animée.
+
+L’entrée n’est jouée que dans l’aperçu `?hero=blender`, en haut de page et sans préférence de mouvement réduit. Une interaction de scroll termine immédiatement la construction pour laisser place à la séquence existante. Échec ou chargement lent : repli sur le collier complet. Les images décodées de l’entrée sont libérées après lecture. La version photographique par défaut reste disponible.
+
+### Variante magnétique — 4 novembre 2026
+Les maillons arrivent des deux côtés avec un décalage latéral et une rotation qui s’amortissent. Les étapes se chevauchent : chaîne, bélière, puis pendentif avec une petite remontée amortie. Les textes commencent à 1,2 seconde. La pose finale, les matériaux et le modèle approuvé sont conservés.

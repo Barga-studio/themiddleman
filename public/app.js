@@ -1,3 +1,4 @@
+import { initHeroAssembly } from './hero-assembly.js';
 import { initBlenderPreview } from './hero-blender-preview.js';
 import Lenis from './vendor/lenis/lenis.mjs';
 import { gsap } from 'gsap';
@@ -11,6 +12,8 @@ const runtime=window.__premium={jewelLoaded:false,jewelError:null,animations:[],
 
 const blenderPreview=initBlenderPreview($('.hero-necklace'),reduced);
 runtime.blenderPreview=blenderPreview;
+const assembly=initHeroAssembly($('.hero-necklace'),reduced,blenderPreview);
+runtime.assembly=assembly;
 
 // Light inertia: a higher lerp settles quickly, without slowing scroll distance.
 const smoothContext=gsap.matchMedia();
@@ -98,7 +101,6 @@ $$('.network-open').forEach(button=>button.addEventListener('click',()=>{
  $('p',dialog).textContent=button.parentElement.querySelector('figcaption').textContent;
  dialog.setAttribute('aria-label','Photographie de la galerie');openDialog('#photo-dialog');
 }));
-$('#open-privacy').addEventListener('click',()=>openDialog('#privacy-dialog'));
 $$('dialog').forEach(dialog=>{
   $('.dialog-close',dialog).addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
@@ -110,12 +112,24 @@ const motionContext=gsap.matchMedia();
 motionContext.add('(prefers-reduced-motion: no-preference)',()=>{
  let disposed=false;
  const entry=gsap.timeline({paused:true,defaults:{ease:'power3.out'},onComplete:()=>{document.documentElement.classList.remove('hero-entering');clearTimeout(window.heroEntryFallback);}});
- entry.fromTo('.hero-necklace',{y:-65,rotation:-3,opacity:.15},{y:0,rotation:0,opacity:1,duration:1.8,ease:'power2.out'})
- .fromTo('.central-hero h1',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:1},1.25)
- .fromTo('.central-hero .hero-description,.central-hero .text-link',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,stagger:.2},1.65);
+ const reveal=assembly?1.20:1.25;
+ if(assembly){
+  entry.to(assembly,{progress:1,duration:1.65,ease:'none',onUpdate:assembly.draw,onComplete:assembly.finish},0);
+ }else{
+  entry.fromTo('.hero-necklace',{opacity:0},{opacity:1,duration:1.2,ease:'power2.out'},0);
+ }
+ entry.fromTo('.central-hero h1',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:1},reveal)
+ .fromTo('.central-hero .hero-description,.central-hero .text-link',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,stagger:.2},reveal+.4);
  runtime.animations=[entry];
- Promise.race([$('.hero-necklace').decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3000))]).then(()=>{if(!disposed)entry.play();});
- return ()=>{disposed=true;entry.kill();};
+ const ready=assembly?Promise.race([assembly.readyPromise,new Promise(resolve=>setTimeout(()=>resolve(false),6500))]):$('.hero-necklace').decode().catch(()=>{});
+ ready.then(()=>{
+  if(disposed)return;
+  if(assembly){
+   if(scrollY>40||!assembly.start()){assembly.finish();entry.play(reveal);return;}
+  }
+  entry.play();
+ });
+ return ()=>{disposed=true;entry.kill();assembly?.finish();};
 });
 
 // A single scroll passage: the object gives way to the next thought.
@@ -124,7 +138,7 @@ motionContext.add('(prefers-reduced-motion: no-preference)',()=>{
  passage.classList.add('is-animated');
  const sequence=gsap.timeline({scrollTrigger:{trigger:passage,start:'top top',end:()=>'+='+Math.round(innerHeight*1.85),pin:true,scrub:1,invalidateOnRefresh:true,refreshPriority:10,onUpdate:self=>{copy.inert=self.progress>.18;}}});
  const revealAt=blenderPreview ? .78 : 0;
- if(blenderPreview)sequence.to(blenderPreview,{progress:1,duration:.9,ease:'none',onUpdate:blenderPreview.draw},0);
+ if(blenderPreview)sequence.to(blenderPreview,{progress:1,duration:.9,ease:'none',onUpdate:()=>{if(assembly&&!assembly.finished&&blenderPreview.progress>.015){assembly.finish();runtime.animations[0]?.progress(1);}if(!assembly||assembly.finished)blenderPreview.draw();}},0);
  sequence.fromTo(copy,{autoAlpha:1,y:0},{autoAlpha:0,y:-12,duration:.44,ease:'none',immediateRender:false},0)
  .to('.hero-art',{opacity:.12,scale:1.045,duration:.65,ease:'power1.inOut'},.08+revealAt)
  .fromTo(statement,{autoAlpha:0,y:90},{autoAlpha:1,y:0,duration:.62,ease:'power2.out'},.57+revealAt)
@@ -135,4 +149,4 @@ motionContext.add('(prefers-reduced-motion: no-preference)',()=>{
 
  import('./motion-edition.js').then(m=>m.initEditorialMotion({gsap,ScrollTrigger,reduced,runtime}));
 
-window.addEventListener('pagehide',e=>{if(!e.persisted){smoothContext.revert();motionContext.revert();blenderPreview?.dispose();}});
+window.addEventListener('pagehide',e=>{if(!e.persisted){smoothContext.revert();motionContext.revert();assembly?.dispose();blenderPreview?.dispose();}});

@@ -2,7 +2,7 @@
 export function initBlenderPreview(image, reduced) {
  if(new URLSearchParams(location.search).get('hero')!=='blender')return null;
  const original=image.src, frames=Array(32), state={progress:0,ready:false,frame:0};
- const url=i=>new URL(`./assets/hero-blender-v2/${String(i).padStart(3,'0')}.webp?v=rope-links-20261102`,import.meta.url).href;
+ const url=i=>new URL(`./assets/hero-blender-v2/${String(i).padStart(3,'0')}.webp?v=approved-links-20261103`,import.meta.url).href;
  image.src=url(0);
  image.alt='Étude Blender du collier 93 : chaîne torsadée et pendentif pavé.';
  let disposed=false, next=0;

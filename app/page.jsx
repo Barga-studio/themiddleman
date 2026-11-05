@@ -158,7 +158,8 @@ export default function Home(){
 </nav>
 <nav aria-label={"Contact"}><h3>{"Un premier échange"}</h3>
 <a href={"#projet"}>{"Parlons de votre idée ↗"}</a>
-<button id={"open-privacy"} type={"button"}>{"Confidentialité"}</button>
+<a href="/mentions-legales">Mentions légales</a>
+<a href="/politique-de-confidentialite">Politique de confidentialité</a>
 </nav>
 </div>
 </div>
@@ -170,13 +171,7 @@ export default function Home(){
 </button>
 <img alt={"Photo originale fournie du pendentif 93 et de sa chaîne."} src={"/assets/piece-originale.png"} /><p>{"La photographie originale du pendentif « 93 »."}</p>
 </dialog>
-<dialog aria-labelledby={"privacy-title"} id={"privacy-dialog"}><button aria-label={"Fermer les informations"} className={"dialog-close"}><svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"m6 6 12 12M18 6 6 18"}></path>
-</svg>
-</button>
-<h2 id={"privacy-title"}>{"Votre projet"}<br />{"reste chez vous."}</h2>
-<p>{"Cette version de présentation ne collecte aucune demande. Le contact WhatsApp sera disponible après configuration des coordonnées professionnelles."}</p>
-<p>{"Cette version n’utilise aucun outil de mesure d’audience ni cookie publicitaire."}</p>
-</dialog>
+
 
 <SiteScripts />
 </>;
