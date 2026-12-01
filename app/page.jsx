@@ -56,7 +56,7 @@ export default function Home(){
 </div>
 </section>
 <section className={"creation-journey"} id={"sur-mesure"} aria-labelledby={"journey-title"}><header className={"journey-heading"}><span>{"LE SUR-MESURE"}</span>
-<h2 id={"journey-title"}>{"De l’idée"}<br />{"à "}<em>{"la pièce."}</em>
+<h2 id={"journey-title"}>{"De l’idée à "}<em>{"la pièce."}</em>
 </h2>
 </header>
 <div className={"journey-layout"}><div className={"journey-visual"}><figure className={"journey-frame is-active"}><img src={"/assets/esquisse.jpg"} alt={"Esquisse illustrative du pendentif 93."} loading={"lazy"} /><figcaption>{"Étude illustrative · Le dessin"}</figcaption>
@@ -88,7 +88,7 @@ export default function Home(){
 </div>
 </div>
 </section>
-<section className={"founder-option founder-signature founder-mobile"} id={"portrait-1"} aria-labelledby={"founder-title-1"}><h2 id={"founder-title-1"}>{"Derrière"}<br /><em>{"la pièce."}</em>
+<section className={"founder-option founder-signature founder-mobile"} id={"portrait-1"} aria-labelledby={"founder-title-1"}><h2 id={"founder-title-1"}>{"Derrière "}<em>{"la pièce."}</em>
 </h2>
 <figure className={"signature-photo"}><img src={"/assets/reseaux/photo-2.webp"} alt={"Photographie de rencontre sur un terrain de basket, cadrage provisoire pour le portrait."} loading={"lazy"} /></figure>
 <div className={"signature-note founder-copy"}><span>{"THEMIDDLEMAN21"}</span>
@@ -100,7 +100,7 @@ export default function Home(){
 <span className={"signature-foot"}>{"LE VISAGE DERRIÈRE LE PROJET"}</span>
 </section>
 <section className={"founder-option founder-duo founder-desktop"} id={"portrait-2"} aria-labelledby={"founder-title-2"}><div className={"duo-heading"}><span>{"LE TERRAIN. LE QUOTIDIEN."}</span>
-<h2 id={"founder-title-2"}>{"Derrière"}<br /><em>{"la pièce."}</em>
+<h2 id={"founder-title-2"}>{"Derrière "}<em>{"la pièce."}</em>
 </h2>
 </div>
 <div className={"duo-grid"}><figure className={"duo-tall"}><img src={"/assets/reseaux/photo-2.webp"} alt={"Rencontre sur le terrain de basket."} loading={"lazy"} /><figcaption>{"01 — Sur le terrain"}</figcaption>
