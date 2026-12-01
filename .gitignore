@@ -155,3 +155,7 @@ captures/
 *.blend1
 *.blend2
 source/blender/necklace-studio.png
+
+# Next (dossiers de build par instance) et médias envoyés en local
+.next-*/
+/media/
