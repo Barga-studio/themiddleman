@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'legal-pages': LegalPage;
     'seo-services': SeoService;
     'seo-communes': SeoCommune;
     'seo-local-pages': SeoLocalPage;
@@ -104,6 +105,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     'seo-services': SeoServicesSelect<false> | SeoServicesSelect<true>;
     'seo-communes': SeoCommunesSelect<false> | SeoCommunesSelect<true>;
     'seo-local-pages': SeoLocalPagesSelect<false> | SeoLocalPagesSelect<true>;
@@ -268,6 +270,31 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  title: string;
+  slug: 'mentions-legales' | 'politique-de-confidentialite';
+  /**
+   * Coché : la page affiche un avertissement et n'est pas indexée par Google. À décocher quand le texte est définitif.
+   */
+  provisional?: boolean | null;
+  sections?:
+    | {
+        title: string;
+        /**
+         * Une ligne vide sépare deux paragraphes.
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1273,6 +1300,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
+      } | null)
+    | ({
         relationTo: 'seo-services';
         value: number | SeoService;
       } | null)
@@ -1456,6 +1487,24 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  provisional?: T;
+  sections?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -10,7 +10,7 @@ const PlusIcon = () => (
 );
 
 export default async function Home() {
-  const { home, settings } = await getContent();
+  const { home, settings, legalTitles } = await getContent();
   const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer, original } = home;
   const brand = settings.brand;
   return <>
@@ -129,8 +129,8 @@ export default async function Home() {
 </nav>
 <nav aria-label={"Contact"}><h3>{footer.contactTitle}</h3>
 <a href={"#projet"}>{`${footer.contact} ↗`}</a>
-<a href="/mentions-legales">Mentions légales</a>
-<a href="/politique-de-confidentialite">Politique de confidentialité</a>
+<a href="/mentions-legales">{legalTitles["mentions-legales"] ?? "Mentions légales"}</a>
+<a href="/politique-de-confidentialite">{legalTitles["politique-de-confidentialite"] ?? "Politique de confidentialité"}</a>
 </nav>
 </div>
 </div>

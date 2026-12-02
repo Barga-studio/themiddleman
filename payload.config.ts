@@ -9,6 +9,7 @@ import {
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { buildConfig } from "payload";
 
+import { LegalPages } from "./collections/LegalPages";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
 import { Home } from "./globals/Home";
@@ -53,7 +54,7 @@ export default buildConfig({
     meta: { titleSuffix: "· themiddleman21" },
     user: Users.slug,
   },
-  collections: [Users, Media],
+  collections: [Users, Media, LegalPages],
   globals: [Home, SiteSettings],
   cookiePrefix: environment.BARGA_SITE_ID ?? "payload",
   csrf:
