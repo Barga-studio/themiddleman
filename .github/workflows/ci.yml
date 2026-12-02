@@ -1,0 +1,45 @@
+# Contrôles de chaque PR (dont celles de Renovate) : types, schéma à jour,
+# build de production. Secret du dépôt : BARGA_PACKAGES_TOKEN (lecture des
+# paquets de la plateforme sur GitHub Packages).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Types, schéma, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BARGA_PACKAGES_TOKEN: ${{ secrets.BARGA_PACKAGES_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      # Migrations rejouées sur une base jetable : aucune migration, import map
+      # ou type ne doit manquer dans le dépôt.
+      - name: Schéma à jour
+        run: |
+          pnpm exec barga-platform schema
+          git status --porcelain -- migrations payload-types.ts "app/(payload)/admin/importMap.js" > "$RUNNER_TEMP/diff"
+          if [ -s "$RUNNER_TEMP/diff" ]; then
+            cat "$RUNNER_TEMP/diff"
+            echo "::error::Schéma à régénérer : lancez pnpm exec barga-platform schema et commitez."
+            exit 1
+          fi
+      - run: pnpm build

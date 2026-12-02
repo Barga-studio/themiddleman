@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Mises à jour de la plateforme Barga seulement. Le jeton de lecture de GitHub Packages est un secret Renovate (BARGA_PACKAGES_TOKEN). Le workflow « Mise à jour de la plateforme » complète la PR.",
+  "enabledManagers": ["npm"],
+  "dependencyDashboard": false,
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
+  "hostRules": [
+    {
+      "matchHost": "npm.pkg.github.com",
+      "hostType": "npm",
+      "token": "{{ secrets.BARGA_PACKAGES_TOKEN }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["@barga-studio/platform"],
+      "enabled": true,
+      "rangeStrategy": "pin",
+      "commitMessageTopic": "Barga platform",
+      "prBodyNotes": [
+        "Le workflow « Mise à jour de la plateforme » génère la migration, l'import map et les types sur cette branche, puis commente la note de version. Relisez-la (étiquette « à faire sur le site » s'il y a un geste), puis fusionnez."
+      ]
+    }
+  ]
+}

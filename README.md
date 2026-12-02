@@ -22,6 +22,14 @@ pnpm build
 pnpm start
 ```
 
+## Mise à jour de la plateforme Barga
+
+Renovate (`renovate.json`) ouvre une PR à chaque version de `@barga-studio/platform`. Le workflow « Mise à jour de la plateforme » y génère la migration, l'import map et les types, les pousse sur la PR et commente la note de version (étiquette « à faire sur le site » s'il y a un geste). La CI vérifie ensuite types, schéma et build : il ne reste qu'à relire et fusionner.
+
+En local : `pnpm exec barga-platform update <version>` (Docker requis).
+
+Secrets du dépôt : `BARGA_PACKAGES_TOKEN` (lecture des paquets) et `PLATFORM_UPDATE_TOKEN` (jeton qui peut pousser sur ce dépôt, pour que la CI repasse sur le commit généré). Renovate a aussi besoin de `BARGA_PACKAGES_TOKEN` dans ses propres réglages.
+
 ## Structure
 
 - `app/(site)/page.jsx` : contenu React rendu côté serveur.

@@ -42,5 +42,10 @@
       "esbuild",
       "sharp"
     ]
+  },
+  "barga": {
+    "env": {
+      "BARGA_MEDIA_DIR": ".next-schema/media"
+    }
   }
 }
