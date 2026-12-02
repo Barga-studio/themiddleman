@@ -22,6 +22,8 @@ pnpm build
 pnpm start
 ```
 
+En ligne : Coolify construit l'image du `Dockerfile` à chaque fusion dans `main`. Ressources, variables et premier déploiement : [docs/deploiement-coolify.md](docs/deploiement-coolify.md).
+
 ## Mise à jour de la plateforme Barga
 
 Renovate (`renovate.json`) ouvre une PR à chaque version de `@barga-studio/platform`. Le workflow « Mise à jour de la plateforme » y génère la migration, l'import map et les types, les pousse sur la PR et commente la note de version (étiquette « à faire sur le site » s'il y a un geste). La CI vérifie ensuite types, schéma et build : il ne reste qu'à relire et fusionner.

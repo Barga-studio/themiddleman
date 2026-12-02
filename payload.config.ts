@@ -56,6 +56,9 @@ export default buildConfig({
   },
   collections: [Users, Media, LegalPages],
   globals: [Home, SiteSettings],
+  // Tâches des modules exécutées par le serveur lui-même (instrumentation.ts),
+  // toutes files confondues, programmations comprises.
+  jobs: { autoRun: [{ allQueues: true }] },
   cookiePrefix: environment.BARGA_SITE_ID ?? "payload",
   csrf:
     process.env.NODE_ENV === "production"
