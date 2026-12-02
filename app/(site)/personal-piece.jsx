@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 
+import { Lines } from './lines';
+
 // Aperture geometry adapted from Subframe Scroll Window (MIT).
 // See personal-piece.LICENSE. Uses the page scroll, never an inner scroll area.
-export default function PersonalPiece(){
+export default function PersonalPiece({content,image}){
  const root=useRef(null);
  useEffect(()=>{
   const section=root.current,stage=section.querySelector('.inspiration-stage');
@@ -48,17 +50,17 @@ export default function PersonalPiece(){
  },[]);
  return <section className="inspiration-story" id="volume" ref={root} aria-labelledby="inspiration-title">
   <div className="inspiration-stage">
-   <div className="inspiration-photo" role="img" aria-label="Mise en scène illustrative du pendentif 93 et de sa chaîne sur du cuir brun.">
-    {[0,1,2,3,4].map(i=><div className="inspiration-window" key={i} aria-hidden="true"><img src="/assets/inspirations/93-campaign.webp" alt="" width="1672" height="941" loading="lazy"/></div>)}
+   <div className="inspiration-photo" role="img" aria-label={content.image.alt}>
+    {[0,1,2,3,4].map(i=><div className="inspiration-window" key={i} aria-hidden="true"><img src={image} alt="" width={String(content.image.width)} height={String(content.image.height)} loading="lazy"/></div>)}
    </div>
-   <div className="inspiration-intro" aria-hidden="true"><p>Tout commence<br/>par ce qui compte<br/><em>pour vous.</em></p><span>Faites défiler pour découvrir</span></div>
+   <div className="inspiration-intro" aria-hidden="true"><p><Lines text={content.intro}/></p><span>{content.hint}</span></div>
    <div className="inspiration-veil" aria-hidden="true" />
    <div className="inspiration-message">
-    <h2 id="inspiration-title">Un chiffre.<br/>Des initiales.<br/><em>Un symbole.</em></h2>
-    <p>Votre idée donne le point de départ. Nous précisons ensemble le dessin, les matériaux et le budget.</p>
-    <a href="#projet" className="inspiration-cta">Imaginer ma pièce <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <h2 id="inspiration-title"><Lines text={content.title}/></h2>
+    <p>{content.text}</p>
+    <a href="#projet" className="inspiration-cta">{`${content.cta} `}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
    </div>
-   <span className="inspiration-credit">Mise en scène illustrative · Le 93</span>
+   <span className="inspiration-credit">{content.credit}</span>
   </div>
  </section>;
 }

@@ -2,18 +2,23 @@
 
 import { useEffect, useRef, useState } from 'react';
 import './contact-proposals.css';
+import { Lines } from './lines';
 
-function ContactAction({ id }) {
+function ContactAction({ id, label, whatsapp }) {
   const [preview, setPreview] = useState(false);
+  const icon = <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg>;
+  if (whatsapp) return <div className="contact-action">
+    <a className="contact-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>{label}</span>{icon}</a>
+  </div>;
   return <div className="contact-action">
     <button type="button" className="contact-whatsapp" aria-describedby={`${id}-status`} onClick={() => setPreview(true)}>
-      <span>Écrire sur WhatsApp</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      <span>{label}</span>{icon}
     </button>
     <p className="contact-status" id={`${id}-status`} role="status">{preview ? 'Aperçu : le numéro WhatsApp reste à renseigner.' : '\u00a0'}</p>
   </div>;
 }
 
-export default function ContactProposals() {
+export default function ContactProposals({ content, whatsapp }) {
   const root = useRef(null);
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,9 +43,9 @@ export default function ContactProposals() {
   }, []);
   return <div className="contact-proposals" id="projet" ref={root}>
     <section className="contact-study contact-invitation" id="contact-invitation" aria-labelledby="invitation-title">
-      <h2 id="invitation-title" data-contact-reveal>Votre histoire.<br /><em>Une pièce à part.</em></h2>
-      <p className="contact-description" data-contact-reveal>Une idée, une envie, un symbole.<br />Parlons de la pièce que vous avez en tête.</p>
-      <div data-contact-reveal><ContactAction id="invitation" /></div>
+      <h2 id="invitation-title" data-contact-reveal><Lines text={content.title} /></h2>
+      <p className="contact-description" data-contact-reveal><Lines text={content.description} /></p>
+      <div data-contact-reveal><ContactAction id="invitation" label={content.button} whatsapp={whatsapp} /></div>
     </section>
   </div>;
 }

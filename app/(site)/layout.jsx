@@ -1,8 +1,16 @@
-export const metadata = {
- title: 'themiddleman21 — Bijoux personnalisés',
- description: 'Un chiffre, une initiale, un symbole. Découvrez le pendentif 93 et imaginez votre projet de bijou personnalisé.',
- openGraph: { title: 'themiddleman21 — Ce qui vous appartient.', description: 'Des bijoux personnels, pensés autour de ce qui compte pour vous.', type: 'website' },
-};
+import { getContent } from './content';
+
+// Contenu lu dans le CMS à chaque requête : une publication se voit aussitôt.
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
+ const { seo } = (await getContent()).settings;
+ return {
+  title: seo.title,
+  description: seo.description,
+  openGraph: { title: seo.shareTitle, description: seo.shareDescription, type: 'website' },
+ };
+}
 export const viewport = { themeColor: '#0c0c0b' };
 export default function RootLayout({children}) {
  return <html lang="fr" suppressHydrationWarning><head>

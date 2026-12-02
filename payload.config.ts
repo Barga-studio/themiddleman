@@ -11,6 +11,8 @@ import { buildConfig } from "payload";
 
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
+import { Home } from "./globals/Home";
+import { SiteSettings } from "./globals/SiteSettings";
 import { migrations } from "./migrations";
 
 const rootDirectory = dirname(fileURLToPath(import.meta.url));
@@ -52,6 +54,7 @@ export default buildConfig({
     user: Users.slug,
   },
   collections: [Users, Media],
+  globals: [Home, SiteSettings],
   cookiePrefix: environment.BARGA_SITE_ID ?? "payload",
   csrf:
     process.env.NODE_ENV === "production"

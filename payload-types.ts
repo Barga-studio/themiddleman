@@ -140,6 +140,8 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    home: Home;
+    'site-settings': SiteSetting;
     'barga-platform': BargaPlatform;
     'seo-settings': SeoSetting;
     'barga-social-settings': BargaSocialSetting;
@@ -149,6 +151,8 @@ export interface Config {
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'barga-platform': BargaPlatformSelect<false> | BargaPlatformSelect<true>;
     'seo-settings': SeoSettingsSelect<false> | SeoSettingsSelect<true>;
     'barga-social-settings': BargaSocialSettingsSelect<false> | BargaSocialSettingsSelect<true>;
@@ -2153,6 +2157,188 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  header: {
+    creations: string;
+    contact: string;
+    menu: {
+      pieces: string;
+      inspiration: string;
+      custom: string;
+      project: string;
+      tagline: string;
+    };
+  };
+  hero: {
+    /**
+     * PNG ou WebP à fond transparent, en hauteur (environ 1024 × 1536).
+     */
+    image: number | Media;
+    title: string;
+    description: string;
+    cta: string;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    statement: string;
+  };
+  gallery: {
+    title: string;
+    photos?:
+      | {
+          image: number | Media;
+          caption: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  inspiration: {
+    image: number | Media;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    intro: string;
+    hint: string;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    title: string;
+    text: string;
+    cta: string;
+    credit: string;
+  };
+  journey: {
+    eyebrow: string;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    title: string;
+    steps?:
+      | {
+          title: string;
+          text: string;
+          image: number | Media;
+          caption: string;
+          id?: string | null;
+        }[]
+      | null;
+    cta: string;
+  };
+  founder: {
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    title: string;
+    linkUrl: string;
+    mobile: {
+      photo: number | Media;
+      /**
+       * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+       */
+      subtitle: string;
+      text: string;
+      note?: string | null;
+      link: string;
+      foot: string;
+    };
+    desktop: {
+      eyebrow: string;
+      first: {
+        image: number | Media;
+        caption: string;
+      };
+      second: {
+        image: number | Media;
+        caption: string;
+      };
+      subtitle: string;
+      text: string;
+      note?: string | null;
+      link: string;
+    };
+  };
+  contact: {
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    title: string;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    description: string;
+    button: string;
+  };
+  questions: {
+    title: string;
+    items?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  footer: {
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    invitation: string;
+    /**
+     * Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*
+     */
+    description: string;
+    discover: string;
+    pieces: string;
+    custom: string;
+    projectTitle: string;
+    project: string;
+    questions: string;
+    social: string;
+    instagram: string;
+    contactTitle: string;
+    contact: string;
+    image: number | Media;
+  };
+  original: {
+    image: number | Media;
+    caption: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  brand: string;
+  whatsapp?: {
+    /**
+     * Au format international, ex. +33 6 12 34 56 78. Vide : le bouton indique que le numéro reste à renseigner.
+     */
+    number?: string | null;
+    /**
+     * Le texte proposé quand la conversation s'ouvre.
+     */
+    message?: string | null;
+  };
+  instagramUrl: string;
+  seo: {
+    title: string;
+    description: string;
+    shareTitle: string;
+    shareDescription: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Version installée et dernier rapport d'état envoyé à Barga. Mis à jour automatiquement.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2400,6 +2586,183 @@ export interface PayloadJobsStat {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  header?:
+    | T
+    | {
+        creations?: T;
+        contact?: T;
+        menu?:
+          | T
+          | {
+              pieces?: T;
+              inspiration?: T;
+              custom?: T;
+              project?: T;
+              tagline?: T;
+            };
+      };
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        description?: T;
+        cta?: T;
+        statement?: T;
+      };
+  gallery?:
+    | T
+    | {
+        title?: T;
+        photos?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              id?: T;
+            };
+      };
+  inspiration?:
+    | T
+    | {
+        image?: T;
+        intro?: T;
+        hint?: T;
+        title?: T;
+        text?: T;
+        cta?: T;
+        credit?: T;
+      };
+  journey?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              image?: T;
+              caption?: T;
+              id?: T;
+            };
+        cta?: T;
+      };
+  founder?:
+    | T
+    | {
+        title?: T;
+        linkUrl?: T;
+        mobile?:
+          | T
+          | {
+              photo?: T;
+              subtitle?: T;
+              text?: T;
+              note?: T;
+              link?: T;
+              foot?: T;
+            };
+        desktop?:
+          | T
+          | {
+              eyebrow?: T;
+              first?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                  };
+              second?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                  };
+              subtitle?: T;
+              text?: T;
+              note?: T;
+              link?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        button?: T;
+      };
+  questions?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
+  footer?:
+    | T
+    | {
+        invitation?: T;
+        description?: T;
+        discover?: T;
+        pieces?: T;
+        custom?: T;
+        projectTitle?: T;
+        project?: T;
+        questions?: T;
+        social?: T;
+        instagram?: T;
+        contactTitle?: T;
+        contact?: T;
+        image?: T;
+      };
+  original?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  brand?: T;
+  whatsapp?:
+    | T
+    | {
+        number?: T;
+        message?: T;
+      };
+  instagramUrl?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        shareTitle?: T;
+        shareDescription?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

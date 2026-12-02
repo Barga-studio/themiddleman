@@ -11,6 +11,8 @@ const nextConfig = {
       .filter((origin) => origin !== ""),
   ],
   devIndicators: false,
+  // Métadonnées (lues dans le CMS) dans l'en-tête pour tous, pas en flux.
+  htmlLimitedBots: /.*/,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   output: "standalone",
   poweredByHeader: false,
