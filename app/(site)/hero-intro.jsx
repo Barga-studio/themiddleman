@@ -2,7 +2,7 @@ import sketch from "./intro-sketch.json";
 
 // Écran d'entrée « Du croquis au bijou ». Le croquis est rendu côté serveur et se dessine en CSS dès le
 // premier affichage, pendant que public/hero-intro.js charge l'assemblage 3D. Masqué sauf si le script
-// d'en-tête a posé html.intro-playing (première visite de la session, mouvement non réduit).
+// d'en-tête a posé html.intro-playing (à chaque chargement, mouvement non réduit).
 // Traits générés depuis le modèle Blender : source/blender/intro_93_v3.py.
 export default function HeroIntro() {
   return (
