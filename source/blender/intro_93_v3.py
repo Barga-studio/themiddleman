@@ -3,7 +3,7 @@
 Une seule caméra (celle du visuel d'accueil) sert aux trois sorties. Pour le croquis et l'assemblage, son cadre
 est prolongé vers le haut (EXT, décentrement) et la chaîne se referme en boucle au-dessus du pendentif ; le bas
 2:3 reste identique au visuel d'accueil, qui garde sa chaîne coupée par le haut du cadre :
-  1. le croquis : traits projetés depuis le modèle, rendus « à la main » (tremblé, dépassements, hachures),
+  1. le croquis : traits projetés depuis le modèle, dessinés à la plume, à la règle et au compas (droites croisées aux coins, cercle au compas, courbes lissées, hachures),
      écrits dans app/(site)/intro-sketch.json et dessinés par le navigateur ;
   2. l'assemblage : les pièces arrivent éclatées en 3D, se posent sur le dessin, puis une ligne de lumière
      sertit les pierres — public/assets/hero-intro/000.webp … 055.webp (768×1728, transparent) ;
@@ -219,27 +219,65 @@ def resample(pts, step=7.0):
     return out
 
 
-def hand(pts, amp=0.9, over=(2, 6)):
-    """Trait de crayon : dépassement aux extrémités et tremblé basse fréquence perpendiculaire."""
+def rdp(pts, tol):
+    """Simplification de Douglas-Peucker : les arêtes du maillage alignées deviennent un seul trait."""
+    if len(pts) < 3:
+        return pts
+    (ax, ay), (bx, by) = pts[0], pts[-1]
+    l = math.hypot(bx - ax, by - ay) or 1
+    i, dmax = 0, 0.0
+    for k in range(1, len(pts) - 1):
+        d = abs((bx - ax) * (ay - pts[k][1]) - (ax - pts[k][0]) * (by - ay)) / l
+        if d > dmax:
+            i, dmax = k, d
+    if dmax <= tol:
+        return [pts[0], pts[-1]]
+    return rdp(pts[:i + 1], tol)[:-1] + rdp(pts[i:], tol)
+
+
+def chaikin(pts, closed, n=3):
+    for _ in range(n):
+        src = pts + pts[:1] if closed else pts
+        out = [] if closed else [pts[0]]
+        for a, b in zip(src, src[1:]):
+            out += [(a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75)]
+        pts = out if closed else out + [pts[-1]]
+    return pts
+
+
+def hand(pts, amp=0.9, over=(2, 6), closed=False):
+    """Plume, règle et compas : droites tirées à la règle (dépassement aux coins, à peine décalées),
+    courbes lissées au pistolet, sans tremblé de souris."""
+    if closed and math.dist(pts[0], pts[-1]) < 1:
+        pts = pts[:-1]
+    pts = rdp(pts, 0.9)
     if len(pts) < 2:
         return pts
+
     def ext(p, q, d):
         l = math.dist(p, q) or 1
         return (p[0] + (p[0] - q[0]) / l * d, p[1] + (p[1] - q[1]) / l * d)
-    pts = [ext(pts[0], pts[1], rng.uniform(*over))] + pts[1:-1] + [ext(pts[-1], pts[-2], rng.uniform(*over))]
-    pts = resample(pts)
-    f1, f2, p1, p2 = rng.uniform(.012, .03), rng.uniform(.05, .09), rng.uniform(0, 6.3), rng.uniform(0, 6.3)
-    out, s = [], 0.0
-    for i, p in enumerate(pts):
-        if i:
-            s += math.dist(pts[i - 1], p)
-        q = pts[min(i + 1, len(pts) - 1)]
-        r = pts[max(i - 1, 0)]
-        tx, ty = q[0] - r[0], q[1] - r[1]
-        l = math.hypot(tx, ty) or 1
-        off = amp * (math.sin(s * f1 + p1) + 0.35 * math.sin(s * f2 + p2))
-        out.append((p[0] - ty / l * off, p[1] + tx / l * off))
-    return out
+    if len(pts) == 2:   # règle : un seul trait droit, la règle posée à un rien près
+        a, b = pts
+        l = math.dist(a, b) or 1
+        nx, ny = -(b[1] - a[1]) / l, (b[0] - a[0]) / l
+        da, db = rng.gauss(0, .25 * amp), rng.gauss(0, .25 * amp)
+        a, b = (a[0] + nx * da, a[1] + ny * da), (b[0] + nx * db, b[1] + ny * db)
+        return [ext(a, b, rng.uniform(*over)), ext(b, a, rng.uniform(*over))]
+    if not closed:
+        pts = [ext(pts[0], pts[1], rng.uniform(*over))] + pts[1:-1] + [ext(pts[-1], pts[-2], rng.uniform(*over))]
+    pts = chaikin(pts, closed)
+    if closed:   # le trait se referme en chevauchant un peu son départ
+        k = max(2, len(pts) // 40)
+        pts = pts + pts[:k]
+    return pts
+
+
+def compass(c, r, a0=None, overlap=0.08):
+    """Cercle au compas : rayon constant, départ quelconque, léger chevauchement à la fermeture."""
+    a0 = rng.uniform(0, math.tau) if a0 is None else a0
+    n = max(24, int(r * math.tau / 6))
+    return [(c[0] + r * math.cos(a0 + (math.tau + overlap) * k / n), c[1] + r * math.sin(a0 + (math.tau + overlap) * k / n)) for k in range(n + 1)]
 
 
 def split_corners(loop, angle=32):
@@ -267,9 +305,9 @@ def split_corners(loop, angle=32):
 strokes = []
 
 
-def add(group, pts, w, o, **kw):
-    pts = hand(pts, **kw)
-    if len(pts) > 1:
+def add(group, pts, w, o, raw=False, **kw):
+    pts = pts if raw else hand(pts, **kw)
+    if len(pts) > 1 and sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) > 1:
         strokes.append(dict(g=group, pts=pts, w=w, o=o))
 
 
@@ -298,8 +336,7 @@ if STEP in ('sketch', 'all'):
     for xx in (left, right):
         add('construction', [(xx, top - 60), (xx, bot + 60)], 0.8, 0.26, amp=0.5)
     r_px = (right - left) / 2 * 1.28
-    circle = [(cx + r_px * math.cos(a), cy + r_px * math.sin(a)) for a in (math.tau * k / 90 for k in range(91))]
-    add('construction', circle, 0.8, 0.22, amp=1.4, over=(0, 3))
+    add('construction', compass((cx, cy), r_px), 0.8, 0.22, raw=True)
     for xx in (left, right):
         for yy in (top, bot):
             add('construction', [(xx - 9, yy), (xx + 9, yy)], 0.8, 0.45, amp=0.2, over=(0, 1))
@@ -342,7 +379,7 @@ if STEP in ('sketch', 'all'):
         # dessus des sertis clos : pierre sur un coussin (T + HS) ou dans un logement (T), serti 0,013 au-dessus
         low, high = top_faces(T + 0.013, mat=0), top_faces(T + HS + 0.013, mat=0)
         for loop in mesh_loops(fancy, face_ok=lambda p, co: low(p, co) or high(p, co)):
-            add('fancy', loop_px(loop) + [loop_px(loop)[0]], 1.0, 0.85, amp=0.4, over=(0, 3))
+            add('fancy', loop_px(loop), 1.0, 0.85, closed=True)
 
     # bélière, vue de face : plaque, pli de la boucle, anneau
     bail = O['Bélière']
@@ -362,7 +399,7 @@ if STEP in ('sketch', 'all'):
     rc = px((0, (min(rys) + max(rys)) / 2, 0.2))
     rh = (px((0, min(rys), 0.2))[1] - px((0, max(rys), 0.2))[1]) / 2
     rw = max(2.5, (px((max(rxs), 0, 0.2))[0] - px((min(rxs), 0, 0.2))[0]) / 2)
-    add('bail', [(rc[0] + rw * math.sin(a), rc[1] - rh * math.cos(a)) for a in (math.tau * k / 24 for k in range(25))], 1.1, 0.8, amp=0.3, over=(0, 1))
+    add('bail', [(rc[0] + rw * math.sin(a), rc[1] - rh * math.cos(a)) for a in (math.tau * k / 24 for k in range(24))], 1.1, 0.8, closed=True)
 
     # chaîne : deux bords et une hachure diagonale par maillon, comme une maille esquissée
     links = sorted((o for o in O if o.name.startswith('Maille ')), key=lambda o: int(o.name.split()[1]))
@@ -383,7 +420,7 @@ if STEP in ('sketch', 'all'):
             p = px(c + nrm * half * sgn * side)
             if -40 < p[1] < H_PX + 40:
                 edge.append(p)
-        add('chain', edge + edge[:1], 1.3, 0.85, amp=1.1)   # boucle fermée au sommet
+        add('chain', edge, 1.3, 0.85, closed=True)   # boucle fermée au sommet
     for o in links:
         c, tg, nrm = frame_of(o)
         side = 1 if int(o.name.split()[1]) >= 0 else -1
@@ -403,7 +440,7 @@ if STEP in ('sketch', 'all'):
             length = sum(math.dist(a, b) for a, b in zip(s['pts'], s['pts'][1:]))
             dur = max(0.06, min(0.32, length / 1600))
             start = t0 + (t1 - t0 - dur) * (i / max(1, len(group) - 1))
-            d = 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in s['pts'])
+            d = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in s['pts'])
             out.append({'d': d, 'w': s['w'], 'o': s['o'], 't': round(start, 3), 'dur': round(dur, 3)})
     with open(SKETCH_OUT, 'w') as fh:
         json.dump({'width': W_PX, 'height': H_PX, 'duration': 1.65, 'strokes': out}, fh, separators=(',', ':'))

@@ -83,7 +83,7 @@ Le premier rendu faisait « circuit imprimé » : métal noir, rainures sombres,
 
 ## Écran d'entrée « Du croquis au bijou » (2 décembre 2026)
 `intro_93_v3.py` part de `themiddleman21-93-v3.blend` et utilise une seule caméra, celle du visuel d'accueil (2:3). Il produit :
-- `app/(site)/intro-sketch.json` : le croquis, avec les contours projetés depuis le modèle, rendus « à la main » (tremblé, dépassements, hachures du chanfrein côté ombre, construction) et minutés par groupe sur 1,65 s ;
+- `app/(site)/intro-sketch.json` : le croquis, avec les contours projetés depuis le modèle, dessinés comme à la plume, à la règle et au compas (droites qui se croisent aux coins, cercle de construction au compas, courbes lissées pour les pierres et la chaîne, hachures du chanfrein côté ombre) et minutés par groupe sur 1,65 s ;
 - `public/assets/hero-intro/000-055.webp` : l'assemblage éclaté (768×1728, transparent). Les maillons arrivent en nuée, puis le 9, le 3 et la bélière ; la caméra passe du 3/4 à la vue de face à l'image 30 ; une ligne de lumière sertit ensuite les pierres de haut en bas, en pénombre jusqu'à son passage ;
 - `public/assets/hero-93-v3.webp` : le visuel final d'accueil (1024×1536), identique au bas 2:3 de la dernière image.
 
