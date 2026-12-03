@@ -244,7 +244,7 @@ html.lenis{scroll-behavior:auto!important}
 .inspiration-message{position:absolute;z-index:3;left:6vw;top:50%;width:40%;max-width:580px;translate:0 -50%}
 .inspiration-message>p{font-size:15px;line-height:1.85;max-width:37ch;margin:26px 0 24px;color:#eee8db}
 .inspiration-cta{display:inline-flex;gap:36px;align-items:center;min-height:48px;border-bottom:1px solid #bda680;color:#eee8db;font-size:15px;text-decoration:none}
-.inspiration-cta svg{height:22px;width:22px;stroke:currentColor;fill:none;stroke-width:1}.inspiration-cta:hover{color:#bda680}.inspiration-cta:focus-visible{outline:2px solid #bda680;outline-offset:6px}
+.inspiration-cta:hover{color:#bda680}.inspiration-cta:focus-visible{outline:2px solid #bda680;outline-offset:6px}
 .inspiration-credit{position:absolute;z-index:4;bottom:22px;right:5vw;font-size:11px;color:#eee8db;text-shadow:0 1px 4px #090807}
 @media(max-width:767px){
  .inspiration-story.is-scroll-story{height:230svh;min-height:1500px}
@@ -279,7 +279,8 @@ html.intro-playing,html.intro-playing body{overflow:hidden}
 html.intro-playing .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100}
 html.intro-playing .central-hero .hero-necklace{opacity:0}
 .intro-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1e1611 0%,#14100c 55%,#0a0807 100%)}
-.intro-stage{position:relative;height:min(84svh,150vw);aspect-ratio:2/3}
+/* Bas 2:3 = cadre du hero, à sa taille d'origine (84svh) et calé près du haut ; la boucle au-dessus sort de l'écran. */
+.intro-stage{position:absolute;top:calc(4svh - min(42svh,75vw));left:50%;margin-left:calc(-1 * min(28svh,50vw));height:min(126svh,225vw);aspect-ratio:4/9}
 .intro-sketch,.intro-frames{position:absolute;inset:0;width:100%;height:100%}
 .intro-sketch path{fill:none;stroke:#efe4cf;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:intro-draw var(--d) cubic-bezier(.5,.05,.3,1) var(--t) forwards}
 @keyframes intro-draw{to{stroke-dashoffset:0}}
@@ -292,11 +293,10 @@ html.intro-playing .central-hero .hero-necklace{opacity:0}
 .whatsapp-icon .whatsapp-handset{fill:currentColor;stroke:none}
 .central-hero .hero-copy>.text-link.hero-whatsapp{gap:14px}
 .hero-whatsapp .whatsapp-icon{width:19px;height:19px;color:#bda680}
-.hero-whatsapp>svg:last-child{margin-left:22px}
 .whatsapp-pill{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:19;display:inline-flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 22px 0 18px;border-radius:28px;background:#eee8db;color:#17130e;font:14px/1 'Libre Caslon Text',Georgia,serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:background-color .25s,opacity .35s,visibility .35s}
 .whatsapp-pill .whatsapp-icon{width:22px;height:22px}
 .whatsapp-pill:hover{background:#d0bc98;color:#17130e}
 .whatsapp-pill:focus-visible{outline:2px solid #bda680;outline-offset:4px}
 html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibility:hidden}
-@media(max-width:720px){.whatsapp-pill{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:56px;padding:0;justify-content:center}.whatsapp-pill span{display:none}.hero-whatsapp>svg:last-child{margin-left:12px}}
+@media(max-width:720px){.whatsapp-pill{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:56px;padding:0;justify-content:center}.whatsapp-pill span{display:none}}
 @media(prefers-reduced-motion:reduce){.whatsapp-pill{transition:none}}

@@ -1,10 +1,12 @@
 """Écran d'entrée « Du croquis au bijou » — production depuis le modèle V3.
 
-Une seule caméra (cadrage du visuel d'accueil, 2:3) sert aux trois sorties :
+Une seule caméra (celle du visuel d'accueil) sert aux trois sorties. Pour le croquis et l'assemblage, son cadre
+est prolongé vers le haut (EXT, décentrement) et la chaîne se referme en boucle au-dessus du pendentif ; le bas
+2:3 reste identique au visuel d'accueil, qui garde sa chaîne coupée par le haut du cadre :
   1. le croquis : traits projetés depuis le modèle, rendus « à la main » (tremblé, dépassements, hachures),
      écrits dans app/(site)/intro-sketch.json et dessinés par le navigateur ;
   2. l'assemblage : les pièces arrivent éclatées en 3D, se posent sur le dessin, puis une ligne de lumière
-     sertit les pierres — public/assets/hero-intro/000.webp … 049.webp (transparent) ;
+     sertit les pierres — public/assets/hero-intro/000.webp … 055.webp (768×1728, transparent) ;
   3. le visuel final d'accueil : public/assets/hero-93-v3.webp (1024×1536, transparent), à déposer dans le CMS.
 
   /Applications/Blender.app/Contents/MacOS/Blender -b source/blender/themiddleman21-93-v3.blend \
@@ -22,14 +24,14 @@ OUT = os.environ.get('INTRO_OUT', os.path.join(REPO, 'public', 'assets', 'hero-i
 SKETCH_OUT = os.path.join(REPO, 'app', '(site)', 'intro-sketch.json')
 STILL_OUT = os.path.join(REPO, 'public', 'assets', 'hero-93-v3.webp')
 STEP = os.environ.get('INTRO_STEP', 'all')
-N_FRAMES = 50
-W_PX, H_PX = 1024, 1536
+STILL_W, STILL_H = 1024, 1536   # visuel du hero, 2:3
+EXT = 1.5                       # l'intro montre en plus, au-dessus du cadre du hero, la chaîne qui se referme
+W_PX, H_PX = STILL_W, round(STILL_H * EXT)
 H, T, BEV, HS = 1.45, 0.16, 0.035, 0.03   # mêmes cotes que build_93_v3.py
 rng = random.Random(21)
 scene = bpy.context.scene
 O = bpy.data.objects
 scene.render.fps = 24
-scene.frame_start, scene.frame_end = 1, N_FRAMES
 scene.render.resolution_x, scene.render.resolution_y = W_PX, H_PX
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
@@ -85,8 +87,73 @@ def cam_key(frame, loc, look, lens, interp='BEZIER', easing='AUTO'):
     key(cam.data, 'lens', frame, interp=interp, easing=easing)
 
 
+def frame_camera(ext):
+    """Cadre agrandi vers le haut : même objectif, décentrement vertical. Le bas 2:3 reste identique au pixel."""
+    cam.data.sensor_width = 36 * ext      # AUTO : le capteur couvre la hauteur (cadre portrait)
+    cam.data.shift_x, cam.data.shift_y = 0, (ext - 1) / (2 * ext)
+
+
 place_camera(*FINAL)
+frame_camera(EXT)
+
+# ---------------------------------------------------------------- chaîne refermée (intro seulement)
+# Le .blend s'arrête sur deux brins droits coupés par le haut du cadre du hero. Les mailles sous Y_KEEP
+# ne bougent pas ; au-delà, chaque brin rejoint un arc de cercle tangent qui referme la chaîne au même pas.
+Y_KEEP = 3.4
+by_k = {int(o.name.split()[1]): o for o in O if o.name.startswith('Maille ')}
+K = max(by_k)
+pa, pb = by_k[K - 1].matrix_world.translation, by_k[K].matrix_world.translation
+PITCH, direc = (pb - pa).length, (pb - pa).normalized()
+ALPHA = math.atan2(direc.x, direc.y)
+TURN = math.pi / 2 + ALPHA               # demi-tour de l'arc : du brin jusqu'au sommet, sur l'axe
+
+
+def strand(s):
+    return pb + direc * (s - K * PITCH)
+
+
+def half_len(se):
+    return se + strand(se).x / math.cos(ALPHA) * TURN
+
+
+s_keep = K * PITCH + (Y_KEEP - pb.y) / direc.y
+n_half = math.ceil((2 * half_len(s_keep) / PITCH - 1) / 2)   # 2 × demi-longueur = (2n + 1) pas : boucle fermée
+assert n_half >= K, "la boucle doit au moins reprendre les mailles existantes"
+lo, hi = s_keep, s_keep + PITCH * 2
+for _ in range(60):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if 2 * half_len(mid) < (2 * n_half + 1) * PITCH else (lo, mid)
+S_ARC = lo
+P_ARC = strand(S_ARC)
+R_ARC = P_ARC.x / math.cos(ALPHA)
+C_ARC = Vector((0, P_ARC.y + R_ARC * math.sin(ALPHA), pb.z))
+mesh = by_k[K].data
+coll = by_k[K].users_collection[0]
+for k in range(1, n_half + 1):
+    s = k * PITCH
+    if s <= S_ARC:
+        continue
+    ang = -ALPHA + (s - S_ARC) / R_ARC
+    p = C_ARC + Vector((math.cos(ang), math.sin(ang), 0)) * R_ARC
+    tg = Vector((-math.sin(ang), math.cos(ang)))
+    for side in (1, -1):
+        t = Vector((tg.x, tg.y * side))   # même convention que build_93_v3.py (brin gauche en miroir)
+        rot = Matrix(((t.x, -t.y, 0), (t.y, t.x, 0), (0, 0, 1))).to_4x4()
+        name = f'Maille {k * side:+03d}'
+        ob = O.get(name) or O.new(name, mesh)
+        if not ob.users_collection:
+            coll.objects.link(ob)
+        ob.matrix_world = Matrix.Translation((p.x * side, p.y, pb.z)) @ rot
+CHAIN_TOP = C_ARC.y + R_ARC
+print(f'[intro] chaîne : {2 * n_half + 1} mailles, arc R {R_ARC:.3f} depuis y {P_ARC.y:.2f}, sommet {CHAIN_TOP:.2f}')
 bpy.context.view_layer.update()
+
+# minutage : la ligne de lumière part du sommet de la boucle, à la vitesse de la version 2:3 (5 unités en 15 images)
+SWEEP0 = 31
+YTOP, YBOT = CHAIN_TOP + 0.15, -1.6
+SWEEP1 = SWEEP0 + round(15 * (YTOP - YBOT) / 5.0)
+N_FRAMES = SWEEP1 + 4
+scene.frame_start, scene.frame_end = 1, N_FRAMES
 
 
 def px(co):
@@ -316,7 +383,7 @@ if STEP in ('sketch', 'all'):
             p = px(c + nrm * half * sgn * side)
             if -40 < p[1] < H_PX + 40:
                 edge.append(p)
-        add('chain', edge, 1.3, 0.85, amp=1.1)
+        add('chain', edge + edge[:1], 1.3, 0.85, amp=1.1)   # boucle fermée au sommet
     for o in links:
         c, tg, nrm = frame_of(o)
         side = 1 if int(o.name.split()[1]) >= 0 else -1
@@ -345,8 +412,6 @@ if STEP in ('sketch', 'all'):
 
 # ---------------------------------------------------------------- 2. assemblage éclaté et sertissage
 LAND = 30                 # dernière pièce posée ; la caméra est de face
-SWEEP0, SWEEP1 = 31, 46   # ligne de lumière du haut du cadre au bas du pendentif
-YTOP, YBOT = 3.4, -1.6
 
 
 def sock(node, name, out=False):
@@ -542,7 +607,7 @@ if STEP in ('frames', 'still', 'all'):
     scene.render.image_settings.color_mode = 'RGBA'
 
     if STEP in ('frames', 'all'):
-        scene.render.resolution_x, scene.render.resolution_y = 768, 1152
+        scene.render.resolution_x, scene.render.resolution_y = 768, round(1152 * EXT)
         scene.cycles.samples = int(os.environ.get('INTRO_SAMPLES', '96'))
         scene.render.image_settings.quality = 82
         os.makedirs(OUT, exist_ok=True)
@@ -556,7 +621,8 @@ if STEP in ('frames', 'still', 'all'):
 
     if STEP in ('still', 'all'):
         scene.frame_set(N_FRAMES)
-        scene.render.resolution_x, scene.render.resolution_y = W_PX, H_PX
+        scene.render.resolution_x, scene.render.resolution_y = STILL_W, STILL_H
+        frame_camera(1)   # le hero garde son cadre 2:3, chaîne coupée par le haut
         scene.cycles.samples = int(os.environ.get('INTRO_STILL_SAMPLES', '512'))
         scene.render.image_settings.quality = 90
         scene.render.filepath = STILL_OUT

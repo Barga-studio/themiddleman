@@ -75,7 +75,7 @@ export const Home: GlobalConfig = {
             lines("title", "Titre"),
             text("text", "Texte"),
             text("cta", "Bouton"),
-            text("credit", "Crédit de l'image"),
+            text("credit", "Crédit de l'image", false),
           ],
         },
         {

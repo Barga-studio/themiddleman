@@ -3,6 +3,7 @@ import * as migration_20261201_225320_content_globals from './20261201_225320_co
 import * as migration_20261201_230000_initial_content from './20261201_230000_initial_content';
 import * as migration_20261202_072748_legal_pages from './20261202_072748_legal_pages';
 import * as migration_20261202_073000_legal_content from './20261202_073000_legal_content';
+import * as migration_20261203_120000_remove_dev_texts from './20261203_120000_remove_dev_texts';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261202_073000_legal_content.up,
     down: migration_20261202_073000_legal_content.down,
     name: '20261202_073000_legal_content',
+  },
+  {
+    up: migration_20261203_120000_remove_dev_texts.up,
+    down: migration_20261203_120000_remove_dev_texts.down,
+    name: '20261203_120000_remove_dev_texts',
   },
 ];

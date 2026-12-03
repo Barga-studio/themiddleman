@@ -2258,7 +2258,7 @@ export interface Home {
     title: string;
     text: string;
     cta: string;
-    credit: string;
+    credit?: string | null;
   };
   journey: {
     eyebrow: string;

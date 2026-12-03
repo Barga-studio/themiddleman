@@ -40,8 +40,7 @@ export default async function Home() {
 <main id={"contenu"}><div className={"hero-passage"}><section aria-labelledby={"hero-title"} className={"hero central-hero"} id={"accueil"}><div className={"hero-art"}><img alt={hero.image.alt} className={"hero-necklace"} decoding={"async"} fetchPriority={"high"} height={String(hero.image.height)} src={src(hero.image)} width={String(hero.image.width)} /></div>
 <div className={"hero-copy"}><h1 id={"hero-title"}>{hero.title}</h1>
 <p className={"hero-description"}>{hero.description}</p>
-<a className={"text-link hero-whatsapp"} {...whatsappLink}><WhatsAppIcon />{`${hero.cta} `}<svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"M4 12h15m-6-6 6 6-6 6"}></path>
-</svg>
+<a className={"text-link hero-whatsapp"} {...whatsappLink}><WhatsAppIcon />{hero.cta}
 </a>
 </div>
 </section>
@@ -71,7 +70,7 @@ export default async function Home() {
 <figure className={"journey-mobile"}><img src={src(step.image)} alt={step.image.alt} loading={"lazy"} /><figcaption>{step.caption}</figcaption>
 </figure>
 </article>)}
-<a className={"text-link"} href={"#projet"}>{`${journey.cta} ↗`}</a>
+<a className={"text-link"} {...whatsappLink}>{journey.cta}</a>
 </div>
 </div>
 </section>
@@ -82,7 +81,6 @@ export default async function Home() {
 <h3><Lines text={founder.mobile.subtitle} /></h3>
 <p>{founder.mobile.text}</p>
 {founder.mobile.note ? <small>{founder.mobile.note}</small> : null}
-<a href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{`${founder.mobile.link} ↗`}</a>
 </div>
 <span className={"signature-foot"}>{founder.mobile.foot}</span>
 </section>
@@ -97,12 +95,11 @@ export default async function Home() {
 <div className={"founder-copy"}><h3>{founder.desktop.subtitle}</h3>
 <p>{founder.desktop.text}</p>
 {founder.desktop.note ? <small>{founder.desktop.note}</small> : null}
-<a href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{`${founder.desktop.link} ↗`}</a>
 </div>
 </div>
 </div>
 </section>
-<PersonalPiece content={inspiration} image={src(inspiration.image)} />
+<PersonalPiece content={inspiration} image={src(inspiration.image)} link={whatsappLink} />
 
 
 <ContactProposals content={contact} whatsapp={whatsapp} />
@@ -125,7 +122,7 @@ export default async function Home() {
 
 </nav>
 <nav aria-label={footer.projectTitle}><h3>{footer.projectTitle}</h3>
-<a href={"#projet"}>{footer.project}</a>
+<a {...whatsappLink}>{footer.project}</a>
 <a href={"#questions"}>{footer.questions}</a>
 </nav>
 </div>
@@ -133,7 +130,7 @@ export default async function Home() {
 <a href={settings.instagramUrl} target={"_blank"} rel={"noopener noreferrer"}>{`${footer.instagram} ↗`}</a>
 </nav>
 <nav aria-label={"Contact"}><h3>{footer.contactTitle}</h3>
-<a href={"#projet"}>{`${footer.contact} ↗`}</a>
+<a {...whatsappLink}>{`${footer.contact} ↗`}</a>
 <a href="/mentions-legales">{legalTitles["mentions-legales"] ?? "Mentions légales"}</a>
 <a href="/politique-de-confidentialite">{legalTitles["politique-de-confidentialite"] ?? "Politique de confidentialité"}</a>
 </nav>

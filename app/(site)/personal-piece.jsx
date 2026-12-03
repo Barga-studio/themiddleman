@@ -6,7 +6,7 @@ import { Lines } from './lines';
 
 // Aperture geometry adapted from Subframe Scroll Window (MIT).
 // See personal-piece.LICENSE. Uses the page scroll, never an inner scroll area.
-export default function PersonalPiece({content,image}){
+export default function PersonalPiece({content,image,link}){
  const root=useRef(null);
  useEffect(()=>{
   const section=root.current,stage=section.querySelector('.inspiration-stage');
@@ -58,9 +58,9 @@ export default function PersonalPiece({content,image}){
    <div className="inspiration-message">
     <h2 id="inspiration-title"><Lines text={content.title}/></h2>
     <p>{content.text}</p>
-    <a href="#projet" className="inspiration-cta">{`${content.cta} `}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a {...link} className="inspiration-cta">{content.cta}</a>
    </div>
-   <span className="inspiration-credit">{content.credit}</span>
+   {content.credit ? <span className="inspiration-credit">{content.credit}</span> : null}
   </div>
  </section>;
 }

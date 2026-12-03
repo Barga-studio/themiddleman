@@ -84,8 +84,10 @@ Le premier rendu faisait « circuit imprimé » : métal noir, rainures sombres,
 ## Écran d'entrée « Du croquis au bijou » (2 décembre 2026)
 `intro_93_v3.py` part de `themiddleman21-93-v3.blend` et utilise une seule caméra, celle du visuel d'accueil (2:3). Il produit :
 - `app/(site)/intro-sketch.json` : le croquis, avec les contours projetés depuis le modèle, rendus « à la main » (tremblé, dépassements, hachures du chanfrein côté ombre, construction) et minutés par groupe sur 1,65 s ;
-- `public/assets/hero-intro/000-049.webp` : l'assemblage éclaté (768×1152, transparent). Les maillons arrivent en nuée, puis le 9, le 3 et la bélière ; la caméra passe du 3/4 à la vue de face à l'image 30 ; une ligne de lumière sertit ensuite les pierres de haut en bas, en pénombre jusqu'à son passage ;
-- `public/assets/hero-93-v3.webp` : le visuel final d'accueil (1024×1536), identique à la dernière image. Il est à déposer comme image du hero dans le CMS, sinon le bijou atterrit sur l'ancienne image.
+- `public/assets/hero-intro/000-055.webp` : l'assemblage éclaté (768×1728, transparent). Les maillons arrivent en nuée, puis le 9, le 3 et la bélière ; la caméra passe du 3/4 à la vue de face à l'image 30 ; une ligne de lumière sertit ensuite les pierres de haut en bas, en pénombre jusqu'à son passage ;
+- `public/assets/hero-93-v3.webp` : le visuel final d'accueil (1024×1536), identique au bas 2:3 de la dernière image.
+
+Croquis et assemblage ont un cadre 4:9 : même objectif, décentré vers le haut, le bas 2:3 reste au pixel près celui du hero. Au-dessus, la chaîne se referme (3 décembre 2026) : les mailles sous y = 3,4 ne bougent pas, les suivantes suivent un arc de cercle tangent aux deux brins, au même pas, avec un nombre entier de mailles (51). Ce prolongement n'existe que dans l'intro ; le `.blend` V3 et le visuel du hero gardent les brins droits. La ligne de lumière part du sommet de la boucle, à la même vitesse. Il est à déposer comme image du hero dans le CMS, sinon le bijou atterrit sur l'ancienne image.
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender -b source/blender/themiddleman21-93-v3.blend -P source/blender/intro_93_v3.py

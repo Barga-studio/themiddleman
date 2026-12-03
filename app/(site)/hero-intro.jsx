@@ -19,7 +19,7 @@ export default function HeroIntro() {
             />
           ))}
         </svg>
-        <canvas aria-hidden="true" className="intro-frames" height="1152" width="768" />
+        <canvas aria-hidden="true" className="intro-frames" height="1728" width="768" />
       </div>
       <button className="intro-skip" type="button">
         {"Passer l’introduction"}
