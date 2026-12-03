@@ -272,3 +272,31 @@ html.lenis{scroll-behavior:auto!important}
  .journey-heading #journey-title{font-size:clamp(30px,8.5vw,58px)}
  .founder-mobile #founder-title-1{font-size:clamp(32px,9.5vw,68px);line-height:1.05}
 }
+
+/* Écran d'entrée « Du croquis au bijou » : crayon ivoire sur noir chaud, puis assemblage 3D (hero-intro.js). */
+.intro{display:none}
+html.intro-playing,html.intro-playing body{overflow:hidden}
+html.intro-playing .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100}
+html.intro-playing .central-hero .hero-necklace{opacity:0}
+.intro-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1e1611 0%,#14100c 55%,#0a0807 100%)}
+.intro-stage{position:relative;height:min(84svh,150vw);aspect-ratio:2/3}
+.intro-sketch,.intro-frames{position:absolute;inset:0;width:100%;height:100%}
+.intro-sketch path{fill:none;stroke:#efe4cf;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:intro-draw var(--d) cubic-bezier(.5,.05,.3,1) var(--t) forwards}
+@keyframes intro-draw{to{stroke-dashoffset:0}}
+.intro-skip{position:absolute;right:5%;bottom:28px;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.intro-skip:hover,.intro-skip:focus-visible{color:var(--ivory);border-color:var(--gold)}
+@media(max-width:767px){.intro-skip{right:22px;bottom:22px}}
+
+/* WhatsApp : lien du hero et pastille flottante (sans numéro, ils mènent à la section contact) */
+.whatsapp-icon{flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.whatsapp-icon .whatsapp-handset{fill:currentColor;stroke:none}
+.central-hero .hero-copy>.text-link.hero-whatsapp{gap:14px}
+.hero-whatsapp .whatsapp-icon{width:19px;height:19px;color:#bda680}
+.hero-whatsapp>svg:last-child{margin-left:22px}
+.whatsapp-pill{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:19;display:inline-flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 22px 0 18px;border-radius:28px;background:#eee8db;color:#17130e;font:14px/1 'Libre Caslon Text',Georgia,serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:background-color .25s,opacity .35s,visibility .35s}
+.whatsapp-pill .whatsapp-icon{width:22px;height:22px}
+.whatsapp-pill:hover{background:#d0bc98;color:#17130e}
+.whatsapp-pill:focus-visible{outline:2px solid #bda680;outline-offset:4px}
+html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibility:hidden}
+@media(max-width:720px){.whatsapp-pill{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:56px;padding:0;justify-content:center}.whatsapp-pill span{display:none}.hero-whatsapp>svg:last-child{margin-left:12px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-pill{transition:none}}

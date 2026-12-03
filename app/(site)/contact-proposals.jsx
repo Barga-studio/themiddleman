@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import './contact-proposals.css';
 import { Lines } from './lines';
+import WhatsAppIcon from './whatsapp-icon';
 
 function ContactAction({ id, label, whatsapp }) {
   const [preview, setPreview] = useState(false);
-  const icon = <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg>;
+  const icon = <WhatsAppIcon />;
   if (whatsapp) return <div className="contact-action">
     <a className="contact-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>{label}</span>{icon}</a>
   </div>;

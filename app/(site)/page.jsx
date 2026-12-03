@@ -1,7 +1,9 @@
 import ContactProposals from "./contact-proposals";
+import HeroIntro from "./hero-intro";
 import { getContent, Lines, src, whatsappUrl } from "./content";
 import PersonalPiece from "./personal-piece";
 import SiteScripts from "./site-scripts";
+import WhatsAppIcon from "./whatsapp-icon";
 
 const PlusIcon = () => (
   <svg aria-hidden={"true"} viewBox={"0 0 24 24"}>
@@ -13,12 +15,15 @@ export default async function Home() {
   const { home, settings, legalTitles } = await getContent();
   const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer, original } = home;
   const brand = settings.brand;
+  const whatsapp = whatsappUrl(settings.whatsapp);
+  // Sans numéro, les liens WhatsApp mènent à la section contact, qui l'indique.
+  const whatsappLink = whatsapp ? { href: whatsapp, target: "_blank", rel: "noopener noreferrer" } : { href: "#projet" };
   return <>
+<HeroIntro />
 <a className={"skip-link"} href={"#contenu"}>{"Aller au contenu"}</a>
 <header className={"header"}><a className={"header-creation"} href={"#piece"}>{header.creations}</a>
 <a className={"wordmark"} href={"#accueil"}>{brand}</a>
-<div className={"header-actions"}><a className={"header-contact"} href={"#projet"}>{header.contact}</a>
-<button aria-controls={"navigation"} aria-expanded={"false"} aria-label={"Ouvrir le menu"} className={"menu-button"}><span></span>
+<div className={"header-actions"}><button aria-controls={"navigation"} aria-expanded={"false"} aria-label={"Ouvrir le menu"} className={"menu-button"}><span></span>
 <span></span>
 </button>
 </div>
@@ -35,7 +40,7 @@ export default async function Home() {
 <main id={"contenu"}><div className={"hero-passage"}><section aria-labelledby={"hero-title"} className={"hero central-hero"} id={"accueil"}><div className={"hero-art"}><img alt={hero.image.alt} className={"hero-necklace"} decoding={"async"} fetchPriority={"high"} height={String(hero.image.height)} src={src(hero.image)} width={String(hero.image.width)} /></div>
 <div className={"hero-copy"}><h1 id={"hero-title"}>{hero.title}</h1>
 <p className={"hero-description"}>{hero.description}</p>
-<a className={"text-link"} href={"#projet"}>{`${hero.cta} `}<svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"M4 12h15m-6-6 6 6-6 6"}></path>
+<a className={"text-link hero-whatsapp"} {...whatsappLink}><WhatsAppIcon />{`${hero.cta} `}<svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"M4 12h15m-6-6 6 6-6 6"}></path>
 </svg>
 </a>
 </div>
@@ -100,7 +105,7 @@ export default async function Home() {
 <PersonalPiece content={inspiration} image={src(inspiration.image)} />
 
 
-<ContactProposals content={contact} whatsapp={whatsappUrl(settings.whatsapp)} />
+<ContactProposals content={contact} whatsapp={whatsapp} />
 <div className={"concierge-questions"} id={"questions"}><h3>{questions.title}</h3>
 <div className={"question-list"}>{(questions.items ?? []).map((item) => <details key={item.id}><summary>{item.question}<PlusIcon />
 </summary>
@@ -137,6 +142,7 @@ export default async function Home() {
 <div className={"campaign-wordmark"} aria-hidden={"true"}>{brand}</div>
 <img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} /></div>
 </footer>
+<a className={"whatsapp-pill"} aria-label={"Contacter sur WhatsApp"} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{"Contacter"}</span></a>
 <dialog aria-label={"Photographie originale du pendentif"} id={"photo-dialog"}><button aria-label={"Fermer la photographie"} className={"dialog-close"}><svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"m6 6 12 12M18 6 6 18"}></path>
 </svg>
 </button>
