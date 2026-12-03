@@ -129,6 +129,8 @@ motionContext.add('(prefers-reduced-motion: no-preference)',()=>{
  const ready=intro?intro.done:assembly?Promise.race([assembly.readyPromise,new Promise(resolve=>setTimeout(()=>resolve(false),6500))]):$('.hero-necklace').decode().catch(()=>{});
  ready.then(()=>{
   if(disposed)return;
+  // Retour depuis une autre page du site (transition « Les fenêtres ») : accueil affiché tel quel.
+  if(document.documentElement.classList.contains('page-arriving')){entry.progress(1);return;}
   if(assembly){
    if(scrollY>40||!assembly.start()){assembly.finish();entry.play(reveal);return;}
   }

@@ -143,6 +143,7 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     home: Home;
+    creations: Creation;
     'site-settings': SiteSetting;
     'barga-platform': BargaPlatform;
     'seo-settings': SeoSetting;
@@ -154,6 +155,7 @@ export interface Config {
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
+    creations: CreationsSelect<false> | CreationsSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'barga-platform': BargaPlatformSelect<false> | BargaPlatformSelect<true>;
     'seo-settings': SeoSettingsSelect<false> | SeoSettingsSelect<true>;
@@ -2295,7 +2297,7 @@ export interface Home {
       foot: string;
     };
     desktop: {
-      eyebrow: string;
+      eyebrow?: string | null;
       first: {
         image: number | Media;
         caption: string;
@@ -2357,6 +2359,27 @@ export interface Home {
     caption: string;
   };
   _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "creations".
+ */
+export interface Creation {
+  id: number;
+  /**
+   * Dans l'ordre d'affichage, en mosaïque. Le nom apparaît quand la photo est ouverte en grand.
+   */
+  items?:
+    | {
+        image: number | Media;
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  button: string;
+  buttonUrl: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2784,6 +2807,24 @@ export interface HomeSelect<T extends boolean = true> {
         caption?: T;
       };
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "creations_select".
+ */
+export interface CreationsSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        name?: T;
+        id?: T;
+      };
+  button?: T;
+  buttonUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

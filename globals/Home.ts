@@ -102,10 +102,10 @@ export const Home: GlobalConfig = {
         },
         {
           name: "founder",
-          label: "Portrait",
+          label: "Dernières créations",
           fields: [
             lines("title", "Titre"),
-            text("linkUrl", "Lien Instagram"),
+            text("linkUrl", "Lien du bouton (Instagram)"),
             {
               name: "mobile",
               type: "group",
@@ -115,7 +115,7 @@ export const Home: GlobalConfig = {
                 lines("subtitle", "Sous-titre"),
                 text("text", "Texte"),
                 text("note", "Note", false),
-                text("link", "Lien"),
+                text("link", "Texte du bouton"),
                 text("foot", "Mention en bas"),
               ],
             },
@@ -124,13 +124,13 @@ export const Home: GlobalConfig = {
               type: "group",
               label: "Sur ordinateur",
               fields: [
-                text("eyebrow", "Surtitre"),
+                text("eyebrow", "Surtitre", false),
                 captioned("first", "Grande photo"),
                 captioned("second", "Petite photo"),
                 text("subtitle", "Sous-titre"),
                 text("text", "Texte"),
                 text("note", "Note", false),
-                text("link", "Lien"),
+                text("link", "Texte du bouton"),
               ],
             },
           ],

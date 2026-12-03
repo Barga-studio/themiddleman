@@ -18,6 +18,12 @@ export const getContent = cache(async () => {
   return { home, settings, legalTitles };
 });
 
+/** Page Créations publiée, photos comprises. */
+export const getCreations = cache(async () => {
+  const payload = await getPayload({ config });
+  return payload.findGlobal({ slug: "creations", depth: 1 });
+});
+
 /** Une page légale par son adresse (introuvable : 404). */
 export const getLegalPage = cache(async (slug) => {
   const payload = await getPayload({ config });

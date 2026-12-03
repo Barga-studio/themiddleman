@@ -1,0 +1,18 @@
+/* Le voile suit la largeur de la fenêtre (100vw), pas celle de la page : qu'une page ait
+   une barre de défilement ou non, bandes et titre restent au même endroit. Le débord sous
+   la barre est rogné, sans défilement horizontal. */
+html{overflow-x:clip}
+/* Le titre attend sa police plutôt que de s'afficher en police de secours puis de se recentrer. */
+@font-face{font-family:'Page Transition Serif';src:url('/assets/fonts/instrument-serif-regular.ttf') format('truetype');font-display:block}
+/* Écran entièrement couvert : la barre et sa gouttière prennent l'ivoire des bandes. */
+html.page-covered{background:#eee8db;scrollbar-color:#eee8db #eee8db}
+.page-transition{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:200;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none;visibility:hidden}
+.page-transition.is-active,html.page-arriving .page-transition{visibility:visible}
+.page-transition.is-active{pointer-events:auto}
+.page-transition i{background:#eee8db;box-shadow:1px 0 0 #eee8db;transform:scaleY(0)}
+html.page-arriving .page-transition i{transform:none}
+.page-transition p{position:absolute;inset:0;display:grid;place-items:center;margin:0;pointer-events:none}
+.page-transition span{display:block;overflow:hidden;padding:0 .1em .1em}
+.page-transition b{display:block;font:400 clamp(64px,10vw,150px)/1.1 'Page Transition Serif','Instrument Serif',Georgia,serif;letter-spacing:-.015em;color:#17120e;transform:translateY(110%)}
+.page-transition b::before{content:var(--transition-label,'')}
+html.page-arriving .page-transition b{transform:none}
