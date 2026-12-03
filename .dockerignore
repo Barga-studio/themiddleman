@@ -1,0 +1,15 @@
+# Seul ce qui sert au build entre dans l'image.
+.git
+.github
+.claude
+node_modules
+.next
+.next-*
+media
+.env
+.env.*
+!.env.example
+source
+captures
+devis
+*.md

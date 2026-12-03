@@ -1,0 +1,91 @@
+# Mise à jour de la plateforme Barga sur la PR ouverte par Renovate : la
+# migration Payload, l'import map et les types sont générés puis poussés sur
+# la PR, et la note de version arrive en commentaire. Il ne reste qu'à relire
+# et fusionner.
+#
+# À recopier tel quel dans le dépôt du site (avec renovate.json). Le site a un
+# `.nvmrc`, le champ `packageManager` et, pour un monorepo, `"barga": { "cms":
+# "apps/cms" }` dans son package.json racine. Secrets du dépôt :
+# - BARGA_PACKAGES_TOKEN : lecture de GitHub Packages (read:packages) ;
+# - PLATFORM_UPDATE_TOKEN : jeton qui peut pousser sur ce dépôt (Contents en
+#   écriture). Un commit poussé avec le jeton par défaut ne relance pas la CI.
+name: Mise à jour de la plateforme
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: platform-update-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.event.pull_request.user.login == 'renovate[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BARGA_PACKAGES_TOKEN: ${{ secrets.BARGA_PACKAGES_TOKEN }}
+      PR: ${{ github.event.pull_request.number }}
+      HAS_PUSH_TOKEN: ${{ secrets.PLATFORM_UPDATE_TOKEN != '' }}
+    steps:
+      - if: env.HAS_PUSH_TOKEN != 'true'
+        run: |
+          echo "::warning::PLATFORM_UPDATE_TOKEN manque : le commit généré ne relancera pas la CI."
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+          token: ${{ secrets.PLATFORM_UPDATE_TOKEN || github.token }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Migration, import map et types
+        run: |
+          CMS=$(node -p "require('./package.json').barga?.cms ?? '.'")
+          pnpm --dir "$CMS" exec barga-platform schema
+      - name: Pousser les fichiers générés
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à générer."; exit 0; fi
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: generate platform migration, import map and types"
+          git push
+      - name: Note de version en commentaire
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          CMS=$(node -p "require('./package.json').barga?.cms ?? '.'")
+          PKG=$(node -p "require('node:path').posix.join('$CMS', 'package.json')")
+          version() { node -e "const p=JSON.parse(require('node:fs').readFileSync(0,'utf8'));const n='@barga-studio/platform';console.log(p.dependencies?.[n]??p.devDependencies?.[n]??'')"; }
+          NEW=$(version < "$PKG")
+          OLD=$(git show "origin/$BASE:$PKG" | version)
+          {
+            echo "<!-- barga-platform-notes -->"
+            echo "## Plateforme $OLD → $NEW"
+            echo
+            pnpm --silent --dir "$CMS" exec barga-platform notes ${OLD:+"$OLD"} "$NEW"
+          } > "$RUNNER_TEMP/notes.md"
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- barga-platform-notes -->")) | .id' | head -n 1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ID" -F body=@"$RUNNER_TEMP/notes.md" > /dev/null
+          else
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/notes.md"
+          fi
+          if grep -q "### À faire sur le site" "$RUNNER_TEMP/notes.md"; then
+            gh label create "à faire sur le site" --color D93F0B \
+              --description "La note de version demande un geste sur le site" 2> /dev/null || true
+            gh pr edit "$PR" --add-label "à faire sur le site"
+            echo "::warning::La note de version demande un geste sur le site : voir le commentaire de la PR."
+          fi

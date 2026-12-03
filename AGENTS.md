@@ -2,7 +2,7 @@
 
 Travailler dans ce dépôt, source principale. Ne plus modifier l’ancien dossier outputs/sur-mesure-cinema.
 
-Next.js App Router : `npm run dev` lance le site sur 8096. `npm run build` puis `npm start` pour la production. Page React dans app/page.jsx, layout et métadonnées dans app/layout.jsx. Les scripts DOM historiques sont chargés après hydratation via app/site-scripts.jsx. Bibliothèques locales dans public/vendor/. Styles finaux dans public/central-hero.css ; préserver l’ordre des feuilles dans le layout. Lire DESIGN.md et PRODUCT.md avant un changement visuel. Conserver les photos originales et les animations GSAP/Lenis, avec le mode mouvement réduit. source/legacy/index.html est une archive, pas la page active.
+Next.js App Router avec Payload et la plateforme Barga (pnpm, Node 24) : `pnpm db:up` lance Postgres, `pnpm dev` applique les migrations et lance le site sur 8096 ; l'admin est sur /admin. Le site public est dans app/(site) : page dans app/(site)/page.jsx, layout et métadonnées dans app/(site)/layout.jsx, scripts DOM historiques chargés après hydratation via app/(site)/site-scripts.jsx. L'admin et l'API Payload sont dans app/(payload) ; configuration dans payload.config.ts, collections dans collections/, migrations dans migrations/ (jamais de `push`). Bibliothèques locales dans public/vendor/. Styles finaux dans public/central-hero.css ; préserver l'ordre des feuilles dans le layout du site. Lire DESIGN.md et PRODUCT.md avant un changement visuel. Conserver les photos originales et les animations GSAP/Lenis, avec le mode mouvement réduit. source/legacy/index.html est une archive, pas la page active.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

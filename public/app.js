@@ -1,5 +1,6 @@
 import { initHeroAssembly } from './hero-assembly.js';
 import { initBlenderPreview } from './hero-blender-preview.js';
+import { initHeroIntro } from './hero-intro.js';
 import Lenis from './vendor/lenis/lenis.mjs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,6 +15,8 @@ const blenderPreview=initBlenderPreview($('.hero-necklace'),reduced);
 runtime.blenderPreview=blenderPreview;
 const assembly=initHeroAssembly($('.hero-necklace'),reduced,blenderPreview);
 runtime.assembly=assembly;
+const intro=initHeroIntro({gsap});
+runtime.intro=intro;
 
 // Light inertia: a higher lerp settles quickly, without slowing scroll distance.
 const smoothContext=gsap.matchMedia();
@@ -24,13 +27,14 @@ smoothContext.add('(prefers-reduced-motion: no-preference)',()=>{
  const tick=time=>lenis.raf(time*1000);
  gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0);
  if(document.documentElement.classList.contains('menu-open'))lenis.stop();
+ if(intro){lenis.stop();intro.done.then(()=>lenis.start());}
  return ()=>{gsap.ticker.remove(tick);lenis.destroy();runtime.lenis=null;};
 });
 
 // Full-screen navigation: interruptible motion, focus trap and inert background.
 const menu=$('.menu-button'),nav=$('#navigation');
 const menuLinks=$$('.menu-links a',nav),menuBottom=$('.menu-bottom',nav);
-const outside=[$('main'),$('footer'),$('.header-creation'),$('.header-contact'),$('.wordmark')];
+const outside=[$('main'),$('footer'),$('.header-creation'),$('.wordmark'),$('.whatsapp-pill')];
 let menuMotion,menuOpen=false;
 function setBackgroundInert(value){outside.forEach(el=>{if(el)el.inert=value;});}
 function closeMenu(destination=null){
@@ -112,16 +116,17 @@ const motionContext=gsap.matchMedia();
 motionContext.add('(prefers-reduced-motion: no-preference)',()=>{
  let disposed=false;
  const entry=gsap.timeline({paused:true,defaults:{ease:'power3.out'},onComplete:()=>{document.documentElement.classList.remove('hero-entering');clearTimeout(window.heroEntryFallback);}});
- const reveal=assembly?1.20:1.25;
+ // Après l'écran d'entrée, le collier est déjà en place : seul le texte apparaît.
+ const reveal=intro?0:assembly?1.20:1.25;
  if(assembly){
   entry.to(assembly,{progress:1,duration:1.65,ease:'none',onUpdate:assembly.draw,onComplete:assembly.finish},0);
- }else{
+ }else if(!intro){
   entry.fromTo('.hero-necklace',{opacity:0},{opacity:1,duration:1.2,ease:'power2.out'},0);
  }
  entry.fromTo('.central-hero h1',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:1},reveal)
  .fromTo('.central-hero .hero-description,.central-hero .text-link',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,stagger:.2},reveal+.4);
  runtime.animations=[entry];
- const ready=assembly?Promise.race([assembly.readyPromise,new Promise(resolve=>setTimeout(()=>resolve(false),6500))]):$('.hero-necklace').decode().catch(()=>{});
+ const ready=intro?intro.done:assembly?Promise.race([assembly.readyPromise,new Promise(resolve=>setTimeout(()=>resolve(false),6500))]):$('.hero-necklace').decode().catch(()=>{});
  ready.then(()=>{
   if(disposed)return;
   if(assembly){

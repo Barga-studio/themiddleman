@@ -1,0 +1,23 @@
+# Base Postgres de développement (identifiants jetables, locaux). Port 5438
+# pour ne pas gêner Postgres.app (5432) ni le starter de la plateforme (5437).
+name: themiddleman
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: themiddleman
+      POSTGRES_PASSWORD: themiddleman
+      POSTGRES_USER: themiddleman
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - themiddleman-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "themiddleman", "-d", "themiddleman"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  themiddleman-data:

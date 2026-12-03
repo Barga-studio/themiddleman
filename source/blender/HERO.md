@@ -53,3 +53,41 @@ L’entrée n’est jouée que dans l’aperçu `?hero=blender`, en haut de page
 
 ### Variante magnétique — 4 novembre 2026
 Les maillons arrivent des deux côtés avec un décalage latéral et une rotation qui s’amortissent. Les étapes se chevauchent : chaîne, bélière, puis pendentif avec une petite remontée amortie. Les textes commencent à 1,2 seconde. La pose finale, les matériaux et le modèle approuvé sont conservés.
+
+## V3 — reconstruction depuis le vrai bijou (2 décembre 2026)
+Repart de zéro à partir des photos du bijou réel : métal blanc (argent rhodié), pas d'or. `build_93_v3.py` crée `themiddleman21-93-v3.blend` et les rendus `previews/v3-{front,threequarter,macro,chain}.png`. Les versions précédentes ne sont pas modifiées.
+
+- Chiffres bloc relevés sur les photos : coins chanfreinés, contre-forme carrée du 9, fentes ouvertes à gauche, barre médiane du 3 en retrait, encoches en V entre les chiffres.
+- Face en damier sur deux niveaux, entièrement pavée (réseau hexagonal puis comblement), chanfrein et flancs pavés, grains de sertissage.
+- 15 pierres fantaisie serties clos (poires, marquises, princesses, baguettes, cerfs-volants), placées d'après les photos.
+- Bélière boîte pavée avec anneau de liaison dans l'encoche ; chaîne cubaine glacée dont le pavé est posé uniquement sur la surface visible des mailles (lancer de rayons).
+
+Non modélisés : le fermoir à lettres (invisible de face) et la dispersion des diamants (absente du BSDF Verre de Blender 5.2).
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P source/blender/build_93_v3.py
+```
+`V3_QUICK=1` pour un aperçu, `V3_VIEWS=front,macro` pour choisir les vues. Environ 1 min 30 pour les quatre vues sur M4 Max.
+
+### Retouche joaillerie — étude du 9 (2 décembre 2026)
+Le premier rendu faisait « circuit imprimé » : métal noir, rainures sombres, sertis épais. Corrections :
+- **Studio** : tente blanche reflétée par le métal (fond caméra toujours sombre), drapeaux noirs entre les boîtes à lumière, trou d'objectif au zénith pour le cœur sombre des pierres vues de face.
+- **Sièges percés** : le métal est transparent pour les rayons qui ont traversé une pierre. La culasse enfoncée ne montre plus le métal à travers la table.
+- **Coussins** : carreaux arrondis (`TILE_R`), pavé posé sur le bombé par lancer de rayons.
+- **Pavé** : pierres de 0,022 (`V3_D`) en réseau serré orienté différemment sur chaque coussin, interstices comblés par deux tailles plus petites, un grain par triangle de Delaunay. Rangées du chanfrein et trois rangées par flanc à 0,026 (`ROW_D`).
+- **Pierres fantaisie** : serti clos fin ; posées sur un coussin si elles y tiennent entières, sinon dans un logement creusé dans les coussins.
+
+- **Chaîne** : pavé des mailles resserré (pierres de 0,027 puis deux tailles de comblement, contrôle d'écart en 3D), la maille est entièrement glacée.
+
+`V3_STUDY=1 V3_VIEWS=nine,nine_front` ne construit et ne rend que le 9 (environ 30 s), dans `V3_PREVIEW_DIR` avec `etude-9.blend`. Appliqué ensuite au 3, à la bélière et à la chaîne ; le `.blend` V3, le croquis, l'assemblage et le visuel du hero ont été recalculés.
+
+## Écran d'entrée « Du croquis au bijou » (2 décembre 2026)
+`intro_93_v3.py` part de `themiddleman21-93-v3.blend` et utilise une seule caméra, celle du visuel d'accueil (2:3). Il produit :
+- `app/(site)/intro-sketch.json` : le croquis, avec les contours projetés depuis le modèle, rendus « à la main » (tremblé, dépassements, hachures du chanfrein côté ombre, construction) et minutés par groupe sur 1,65 s ;
+- `public/assets/hero-intro/000-049.webp` : l'assemblage éclaté (768×1152, transparent). Les maillons arrivent en nuée, puis le 9, le 3 et la bélière ; la caméra passe du 3/4 à la vue de face à l'image 30 ; une ligne de lumière sertit ensuite les pierres de haut en bas, en pénombre jusqu'à son passage ;
+- `public/assets/hero-93-v3.webp` : le visuel final d'accueil (1024×1536), identique à la dernière image. Il est à déposer comme image du hero dans le CMS, sinon le bijou atterrit sur l'ancienne image.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b source/blender/themiddleman21-93-v3.blend -P source/blender/intro_93_v3.py
+```
+`INTRO_STEP=sketch|frames|still`. Environ 7 min 30 pour l'ensemble sur M4 Max. `animate_93_v3.py` garde les deux propositions vidéo d'origine (sertissage, dessin).
