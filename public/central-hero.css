@@ -301,3 +301,9 @@ html.intro-playing .central-hero .hero-necklace{opacity:0}
 html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibility:hidden}
 @media(max-width:720px){.whatsapp-pill{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:56px;padding:0;justify-content:center}.whatsapp-pill span{display:none}}
 @media(prefers-reduced-motion:reduce){.whatsapp-pill{transition:none}}
+/* Questions : bloc rogné pendant le dépliage, « + » qui pivote en douceur (repli compris). */
+.question-list details{overflow:hidden}
+.question-list summary svg{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.question-list details.is-closing summary svg{transform:none}
+.question-list details.is-closing>p{opacity:0;transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){.question-list summary svg,.question-list details.is-closing>p{transition:none}}

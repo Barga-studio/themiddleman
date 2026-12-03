@@ -105,6 +105,33 @@ $$('.network-open').forEach(button=>button.addEventListener('click',()=>{
  $('p',dialog).textContent=button.parentElement.querySelector('figcaption').textContent;
  dialog.setAttribute('aria-label','Photographie de la galerie');openDialog('#photo-dialog');
 }));
+// Questions : la réponse se déplie et se replie en douceur ; sans JS ou en mouvement réduit,
+// le <details> natif s'ouvre d'un coup.
+$$('.question-list details').forEach(details=>{
+ const summary=$('summary',details),answer=$('p',details);
+ let animation=null;
+ summary.addEventListener('click',event=>{
+  if(reduced.matches)return;
+  event.preventDefault();
+  const closing=details.classList.contains('is-closing');
+  const opening=!details.open||closing;
+  const from=details.offsetHeight;
+  animation?.cancel();
+  details.classList.remove('is-closing');
+  if(opening){
+   details.open=true;
+   const to=details.offsetHeight;
+   animation=details.animate({height:[from+'px',to+'px']},{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
+   if(!closing)answer.animate({opacity:[0,1],transform:['translateY(-8px)','none']},{duration:520,delay:90,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+  }else{
+   // Hauteur fermée : la question seule, bordures du bloc comprises.
+   const to=summary.offsetHeight+details.offsetHeight-details.clientHeight;
+   details.classList.add('is-closing');
+   animation=details.animate({height:[from+'px',to+'px']},{duration:420,easing:'cubic-bezier(.65,0,.35,1)'});
+   animation.onfinish=()=>{details.open=false;details.classList.remove('is-closing');animation=null;};
+  }
+ });
+});
 $$('dialog').forEach(dialog=>{
   $('.dialog-close',dialog).addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
