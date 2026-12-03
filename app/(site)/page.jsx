@@ -21,7 +21,7 @@ export default async function Home() {
   return <>
 <HeroIntro />
 <a className={"skip-link"} href={"#contenu"}>{"Aller au contenu"}</a>
-<header className={"header"}><a className={"header-creation"} href={"#piece"}>{header.creations}</a>
+<header className={"header"}><a className={"header-creation"} href={"/creations"} data-transition={header.creations}>{header.creations}</a>
 <a className={"wordmark"} href={"#accueil"}>{brand}</a>
 <div className={"header-actions"}><button aria-controls={"navigation"} aria-expanded={"false"} aria-label={"Ouvrir le menu"} className={"menu-button"}><span></span>
 <span></span>
@@ -81,10 +81,11 @@ export default async function Home() {
 <h3><Lines text={founder.mobile.subtitle} /></h3>
 <p>{founder.mobile.text}</p>
 {founder.mobile.note ? <small>{founder.mobile.note}</small> : null}
+<a className={"text-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{founder.mobile.link}</a>
 </div>
 <span className={"signature-foot"}>{founder.mobile.foot}</span>
 </section>
-<section className={"founder-option founder-duo founder-desktop"} id={"portrait-2"} aria-labelledby={"founder-title-2"}><div className={"duo-heading"}><span>{founder.desktop.eyebrow}</span>
+<section className={"founder-option founder-duo founder-desktop"} id={"portrait-2"} aria-labelledby={"founder-title-2"}><div className={"duo-heading"}>{founder.desktop.eyebrow ? <span>{founder.desktop.eyebrow}</span> : null}
 <h2 id={"founder-title-2"}><Lines text={founder.title} />
 </h2>
 </div>
@@ -95,6 +96,7 @@ export default async function Home() {
 <div className={"founder-copy"}><h3>{founder.desktop.subtitle}</h3>
 <p>{founder.desktop.text}</p>
 {founder.desktop.note ? <small>{founder.desktop.note}</small> : null}
+<a className={"text-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{founder.desktop.link}</a>
 </div>
 </div>
 </div>

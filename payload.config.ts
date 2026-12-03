@@ -12,6 +12,7 @@ import { buildConfig } from "payload";
 import { LegalPages } from "./collections/LegalPages";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
+import { Creations } from "./globals/Creations";
 import { Home } from "./globals/Home";
 import { SiteSettings } from "./globals/SiteSettings";
 import { migrations } from "./migrations";
@@ -55,7 +56,7 @@ export default buildConfig({
     user: Users.slug,
   },
   collections: [Users, Media, LegalPages],
-  globals: [Home, SiteSettings],
+  globals: [Home, Creations, SiteSettings],
   // Tâches des modules exécutées par le serveur lui-même (instrumentation.ts),
   // toutes files confondues, programmations comprises.
   jobs: { autoRun: [{ allQueues: true }] },

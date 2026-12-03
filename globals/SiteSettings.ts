@@ -21,7 +21,7 @@ export const SiteSettings: GlobalConfig = {
           label: "Numéro",
           admin: {
             description:
-              "Au format international, ex. +33 6 12 34 56 78. Vide : le bouton indique que le numéro reste à renseigner.",
+              "Au format international, ex. +33 6 12 34 56 78. Utilisé par tous les boutons WhatsApp du site (Contacter, Imaginer ma pièce, Écrire sur WhatsApp…). Vide : ces boutons mènent à la section contact.",
           },
           validate: (value: unknown) =>
             value === undefined ||

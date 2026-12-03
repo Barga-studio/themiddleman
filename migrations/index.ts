@@ -4,6 +4,11 @@ import * as migration_20261201_230000_initial_content from './20261201_230000_in
 import * as migration_20261202_072748_legal_pages from './20261202_072748_legal_pages';
 import * as migration_20261202_073000_legal_content from './20261202_073000_legal_content';
 import * as migration_20261203_120000_remove_dev_texts from './20261203_120000_remove_dev_texts';
+import * as migration_20261203_130000_latest_creations from './20261203_130000_latest_creations';
+import * as migration_20261203_150702_creations_page from './20261203_150702_creations_page';
+import * as migration_20261203_150800_creations_content from './20261203_150800_creations_content';
+import * as migration_20261203_155953_creations_without_title from './20261203_155953_creations_without_title';
+import * as migration_20261203_160246_creations_button from './20261203_160246_creations_button';
 
 export const migrations = [
   {
@@ -24,7 +29,7 @@ export const migrations = [
   {
     up: migration_20261202_072748_legal_pages.up,
     down: migration_20261202_072748_legal_pages.down,
-    name: '20261202_072748_legal_pages'
+    name: '20261202_072748_legal_pages',
   },
   {
     up: migration_20261202_073000_legal_content.up,
@@ -35,5 +40,30 @@ export const migrations = [
     up: migration_20261203_120000_remove_dev_texts.up,
     down: migration_20261203_120000_remove_dev_texts.down,
     name: '20261203_120000_remove_dev_texts',
+  },
+  {
+    up: migration_20261203_130000_latest_creations.up,
+    down: migration_20261203_130000_latest_creations.down,
+    name: '20261203_130000_latest_creations',
+  },
+  {
+    up: migration_20261203_150702_creations_page.up,
+    down: migration_20261203_150702_creations_page.down,
+    name: '20261203_150702_creations_page',
+  },
+  {
+    up: migration_20261203_150800_creations_content.up,
+    down: migration_20261203_150800_creations_content.down,
+    name: '20261203_150800_creations_content',
+  },
+  {
+    up: migration_20261203_155953_creations_without_title.up,
+    down: migration_20261203_155953_creations_without_title.down,
+    name: '20261203_155953_creations_without_title',
+  },
+  {
+    up: migration_20261203_160246_creations_button.up,
+    down: migration_20261203_160246_creations_button.down,
+    name: '20261203_160246_creations_button'
   },
 ];
