@@ -1,15 +1,24 @@
 import config from "@payload-config";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 import { cache } from "react";
 
 export { Lines } from "./lines";
 
-/** Page d'accueil et réglages publiés, images comprises (une lecture par requête). */
-export const getContent = cache(async () => {
+/** Aperçu de l'admin (?preview) ouvert par une personne connectée : on lit les brouillons. */
+export async function isPreview(searchParams) {
+  if ((await searchParams).preview === undefined) return false;
+  const payload = await getPayload({ config });
+  const { user } = await payload.auth({ headers: await headers() });
+  return Boolean(user);
+}
+
+/** Page d'accueil (publiée, ou brouillon en aperçu) et réglages, images comprises (une lecture par requête). */
+export const getContent = cache(async (draft = false) => {
   const payload = await getPayload({ config });
   const [home, settings, legal] = await Promise.all([
-    payload.findGlobal({ slug: "home", depth: 1 }),
+    payload.findGlobal({ slug: "home", depth: 1, draft }),
     payload.findGlobal({ slug: "site-settings", depth: 0 }),
     payload.find({ collection: "legal-pages", depth: 0, limit: 10, pagination: false }),
   ]);
@@ -18,10 +27,10 @@ export const getContent = cache(async () => {
   return { home, settings, legalTitles };
 });
 
-/** Page Créations publiée, photos comprises. */
-export const getCreations = cache(async () => {
+/** Page Créations (publiée, ou brouillon en aperçu), photos comprises. */
+export const getCreations = cache(async (draft = false) => {
   const payload = await getPayload({ config });
-  return payload.findGlobal({ slug: "creations", depth: 1 });
+  return payload.findGlobal({ slug: "creations", depth: 1, draft });
 });
 
 /** Une page légale par son adresse (introuvable : 404). */

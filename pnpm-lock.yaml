@@ -14,6 +14,9 @@ importers:
       '@payloadcms/db-postgres':
         specifier: 3.90.0
         version: 3.90.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))
+      '@payloadcms/live-preview-react':
+        specifier: 3.90.0
+        version: 3.90.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@payloadcms/next':
         specifier: 3.90.0
         version: 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
@@ -176,6 +179,15 @@ packages:
       next: 16.x
       payload: '>=3.90.0 <4'
       react: 19.2.x
+    peerDependenciesMeta:
+      '@payloadcms/next':
+        optional: true
+      '@payloadcms/ui':
+        optional: true
+      next:
+        optional: true
+      payload:
+        optional: true
 
   '@barga-studio/platform-seo@0.3.0':
     resolution: {integrity: sha512-1ZKTm76TBepA9Zo+Xe8wMoZVKcXk6M/CCajswwuHRduJAMDXhWjK6zV2T4CbMNcHoZVVIB9rNwlQf+BWW/Xnag==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-seo/0.3.0/1319d8e77f8bc1d099f2ba18e4953d371f3430be}
@@ -208,6 +220,9 @@ packages:
       payload: '>=3.90.0 <4'
       react: 19.2.x
       react-dom: 19.2.x
+    peerDependenciesMeta:
+      next:
+        optional: true
 
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
@@ -2695,14 +2710,15 @@ snapshots:
   '@barga-studio/platform-cards@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@payloadcms/live-preview-react': 3.90.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
-      '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
-      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
       passkit-generator: 3.7.0
-      payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
       qrcode: 1.5.4
       react: 19.2.8
       sharp: 0.35.5(@types/node@24.13.3)
+    optionalDependencies:
+      '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
+      '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
+      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
+      payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
     transitivePeerDependencies:
       - '@types/node'
       - react-dom
@@ -2739,10 +2755,11 @@ snapshots:
       '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       '@payloadcms/translations': 3.90.0
       '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
-      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
       payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
+    optionalDependencies:
+      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - '@types/node'
