@@ -2380,6 +2380,7 @@ export interface Creation {
     | null;
   button: string;
   buttonUrl: string;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2825,6 +2826,7 @@ export interface CreationsSelect<T extends boolean = true> {
       };
   button?: T;
   buttonUrl?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

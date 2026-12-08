@@ -8,9 +8,10 @@ import { captioned, image, lines, text } from "./fields";
 export const Home: GlobalConfig = {
   slug: "home",
   label: "Page d'accueil",
-  admin: { group: "Contenus" },
+  // Aperçu en direct : le site lit le brouillon, enregistré à chaque modification.
+  admin: { group: "Contenus", livePreview: { url: "/?preview=1" } },
   access: { read: () => true, update: platformAccess.write },
-  versions: { drafts: true },
+  versions: { drafts: { autosave: { interval: 400 } } },
   fields: [
     {
       type: "tabs",

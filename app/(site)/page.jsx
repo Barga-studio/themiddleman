@@ -1,6 +1,7 @@
 import ContactProposals from "./contact-proposals";
 import HeroIntro from "./hero-intro";
-import { getContent, Lines, src, whatsappUrl } from "./content";
+import { getContent, isPreview, Lines, src, whatsappUrl } from "./content";
+import LivePreview from "./live-preview";
 import PersonalPiece from "./personal-piece";
 import SiteScripts from "./site-scripts";
 import WhatsAppIcon from "./whatsapp-icon";
@@ -11,14 +12,16 @@ const PlusIcon = () => (
   </svg>
 );
 
-export default async function Home() {
-  const { home, settings, legalTitles } = await getContent();
+export default async function Home({ searchParams }) {
+  const preview = await isPreview(searchParams);
+  const { home, settings, legalTitles } = await getContent(preview);
   const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer, original } = home;
   const brand = settings.brand;
   const whatsapp = whatsappUrl(settings.whatsapp);
   // Sans numéro, les liens WhatsApp mènent à la section contact, qui l'indique.
   const whatsappLink = whatsapp ? { href: whatsapp, target: "_blank", rel: "noopener noreferrer" } : { href: "#projet" };
   return <>
+{preview ? <LivePreview /> : null}
 <HeroIntro />
 <a className={"skip-link"} href={"#contenu"}>{"Aller au contenu"}</a>
 <header className={"header"}><a className={"header-creation"} href={"/creations"} data-transition={header.creations}>{header.creations}</a>

@@ -266,7 +266,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_home_v_version_version__status_idx" ON "_home_v" USING btree ("version__status");
   CREATE INDEX "_home_v_created_at_idx" ON "_home_v" USING btree ("created_at");
   CREATE INDEX "_home_v_updated_at_idx" ON "_home_v" USING btree ("updated_at");
-  CREATE INDEX "_home_v_latest_idx" ON "_home_v" USING btree ("latest");`)
+  CREATE INDEX "_home_v_latest_idx" ON "_home_v" USING btree ("latest");
+  -- Ajoutée le 8 décembre 2026 (autosave) : la migration de contenu qui suit écrit via l'API,
+  -- qui lit déjà cette colonne. Les bases existantes la reçoivent par 20261208_191432_creations_drafts.
+  ALTER TABLE "_home_v" ADD COLUMN "autosave" boolean;`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

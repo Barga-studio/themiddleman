@@ -1,4 +1,5 @@
-import { getContent, getCreations, src, whatsappUrl } from "../content";
+import { getContent, getCreations, isPreview, src, whatsappUrl } from "../content";
+import LivePreview from "../live-preview";
 import WhatsAppIcon from "../whatsapp-icon";
 import Gallery from "./gallery";
 import "./creations.css";
@@ -8,10 +9,12 @@ export async function generateMetadata() {
   return { title: `Créations — ${settings.brand}` };
 }
 
-export default async function CreationsPage() {
-  const [{ items = [], button, buttonUrl }, { home, settings }] = await Promise.all([getCreations(), getContent()]);
+export default async function CreationsPage({ searchParams }) {
+  const preview = await isPreview(searchParams);
+  const [{ items = [], button, buttonUrl }, { home, settings }] = await Promise.all([getCreations(preview), getContent(preview)]);
   const whatsapp = whatsappUrl(settings.whatsapp);
   return <div className="creations-page">
+    {preview ? <LivePreview /> : null}
     <header className="header">
       <a className="header-creation" href="/" data-transition={settings.brand}>Accueil</a>
       <a className="wordmark" href="/" data-transition={settings.brand}>{settings.brand}</a>

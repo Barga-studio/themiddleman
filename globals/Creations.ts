@@ -7,8 +7,9 @@ import { image, text } from "./fields";
 export const Creations: GlobalConfig = {
   slug: "creations",
   label: "Page Créations",
-  admin: { group: "Contenus" },
+  admin: { group: "Contenus", livePreview: { url: "/creations?preview=1" } },
   access: { read: () => true, update: platformAccess.write },
+  versions: { drafts: { autosave: { interval: 400 } } },
   fields: [
     {
       name: "items",
