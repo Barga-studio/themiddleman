@@ -7,6 +7,44 @@ export function initEditorialMotion({gsap,ScrollTrigger,reduced,runtime}){
   gallery.to(track,{x:()=>-travel(),ease:'none',duration:1},0)
    .to(brand,{x:()=>-Math.max(120,brand.scrollWidth-innerWidth+100),ease:'none',duration:1},0);
   runtime.galleryMotion=gallery;
+  // Téléphone : un glissé horizontal sur la galerie fait défiler la page (donc avance la galerie), au même
+  // rythme que le doigt ; à la fin de la galerie, il continue vers la section suivante. Le vertical reste natif.
+  const section=document.querySelector('.motion-gallery');
+  const ratio=()=>Math.max(900,travel()*1.25)/Math.max(1,travel());
+  let swipe=null;
+  const down=e=>{const t=e.touches[0];swipe={x:t.clientX,y:t.clientY,lastX:t.clientX,time:e.timeStamp,v:0,axis:null};};
+  const move=e=>{
+   if(!swipe||e.touches.length>1)return;
+   const t=e.touches[0];
+   if(!swipe.axis){
+    const dx=Math.abs(t.clientX-swipe.x),dy=Math.abs(t.clientY-swipe.y);
+    if(Math.max(dx,dy)<8)return;
+    swipe.axis=dx>dy?'x':'y';
+   }
+   if(swipe.axis!=='x')return;
+   e.preventDefault();
+   const delta=swipe.lastX-t.clientX,dt=Math.max(1,e.timeStamp-swipe.time);
+   window.scrollBy(0,delta*ratio());
+   swipe.v=delta/dt;swipe.lastX=t.clientX;swipe.time=e.timeStamp;
+  };
+  const up=()=>{
+   // Élan : un glissé rapide continue un peu après le lâcher.
+   if(swipe?.axis==='x'&&Math.abs(swipe.v)>.25){
+    const target=scrollY+swipe.v*ratio()*280;
+    if(runtime.lenis)runtime.lenis.scrollTo(target,{duration:.9});else window.scrollTo({top:target,behavior:'smooth'});
+   }
+   swipe=null;
+  };
+  section.addEventListener('touchstart',down,{passive:true});
+  section.addEventListener('touchmove',move,{passive:false});
+  section.addEventListener('touchend',up);
+  section.addEventListener('touchcancel',up);
+  return ()=>{
+   section.removeEventListener('touchstart',down);
+   section.removeEventListener('touchmove',move);
+   section.removeEventListener('touchend',up);
+   section.removeEventListener('touchcancel',up);
+  };
  });
  mm.add('(min-width: 768px)',()=>{
   const frames=gsap.utils.toArray('.journey-frame');

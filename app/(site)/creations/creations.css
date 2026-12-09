@@ -17,16 +17,6 @@
  .creations-grid{columns:2;column-gap:10px}
  .creations-grid li{margin-bottom:10px}
 }
-/* Photo ouverte : fond noir chaud dépoli, photo entière au centre. */
-.creations-viewer{position:fixed;inset:0;z-index:150}
-.creations-viewer-backdrop{position:absolute;inset:0;background:rgba(10,8,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.creations-viewer-photo{position:fixed;object-fit:cover;transform-origin:0 0;cursor:grab;touch-action:none;user-select:none}
-.creations-viewer-photo:active{cursor:grabbing}
-.creations-viewer-name{position:fixed;left:0;right:0;bottom:3vh;margin:0;text-align:center;font-size:13px;letter-spacing:.04em;color:#d8cfbf;pointer-events:none}
-.creations-viewer-close{position:fixed;top:24px;right:5vw;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(238,232,219,.35);border-radius:50%;background:none;color:#eee8db;cursor:pointer}
-.creations-viewer-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;fill:none}
-.creations-viewer-close:hover{border-color:#bda680;color:#bda680}
-.creations-viewer-close:focus-visible{outline:2px solid #bda680;outline-offset:4px}
 /* Entrée : chaque photo apparaît en fondu dès qu'elle est chargée, en montant légèrement,
    avec un décalage d'une case à l'autre ; plus tard après une transition de page.
    « backwards » : une fois finie, l'animation rend la main au zoom de survol, qui reste fluide. */

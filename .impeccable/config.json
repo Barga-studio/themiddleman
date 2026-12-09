@@ -8,6 +8,12 @@
         "value": "page transition serif",
         "createdAt": "2026-12-03T15:44:31.505Z",
         "reason": "Claude: alias of Instrument Serif (same file) with font-display:block for the page-transition title, not a new font"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-09T08:30:00.000Z",
+        "reason": "Claude: Instrument Serif is the site's display face in DESIGN.md, used across every heading; sanctioned, not a new choice"
       }
     ]
   }
