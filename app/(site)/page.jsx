@@ -2,6 +2,8 @@ import ContactProposals from "./contact-proposals";
 import NetworkPhotos from "./network-photos";
 import HeroIntro from "./hero-intro";
 import { getContent, isPreview, Lines, src, whatsappUrl } from "./content";
+import { LABELS, localePath } from "./i18n";
+import LangSwitch from "./lang-switch";
 import LivePreview from "./live-preview";
 import PersonalPiece from "./personal-piece";
 import SiteScripts from "./site-scripts";
@@ -16,7 +18,8 @@ const PlusIcon = () => (
 
 export default async function Home({ searchParams }) {
   const preview = await isPreview(searchParams);
-  const { home, settings, legalTitles } = await getContent(preview);
+  const { home, settings, legalTitles, locale } = await getContent(preview);
+  const t = LABELS[locale];
   const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer } = home;
   const brand = settings.brand;
   const whatsapp = whatsappUrl(settings.whatsapp);
@@ -24,20 +27,21 @@ export default async function Home({ searchParams }) {
   const whatsappLink = whatsapp ? { href: whatsapp, target: "_blank", rel: "noopener noreferrer" } : { href: "#projet" };
   return <>
 {preview ? <LivePreview /> : null}
-<HeroIntro />
-<a className={"skip-link"} href={"#contenu"}>{"Aller au contenu"}</a>
-<header className={"header"}><a className={"header-creation"} href={"/creations"} data-transition={header.creations}>{header.creations}</a>
+<HeroIntro skipLabel={settings.ui.skipIntro} />
+<a className={"skip-link"} href={"#contenu"}>{t.skip}</a>
+<header className={"header"}><a className={"header-creation"} href={localePath(locale, "/creations")} data-transition={header.creations}>{header.creations}</a>
 <a className={"wordmark"} href={"#accueil"}>{brand}</a>
-<div className={"header-actions"}><button aria-controls={"navigation"} aria-expanded={"false"} aria-label={"Ouvrir le menu"} className={"menu-button"}><span></span>
+<div className={"header-actions"}><button aria-controls={"navigation"} aria-expanded={"false"} aria-label={t.openMenu} data-label-open={t.openMenu} data-label-close={t.closeMenu} className={"menu-button"}><span></span>
 <span></span>
 </button>
 </div>
-<nav aria-label={"Navigation principale"} className={"nav"} id={"navigation"} inert={true}><div className={"menu-links"}><a href={"#piece"}>{header.menu.pieces}</a>
+<nav aria-label={t.mainNav} className={"nav"} id={"navigation"} inert={true}><div className={"menu-links"}><a href={"#piece"}>{header.menu.pieces}</a>
 <a href={"#volume"}>{header.menu.inspiration}</a>
 <a href={"#sur-mesure"}>{header.menu.custom}</a>
 <a href={"#projet"}>{header.menu.project}</a>
 </div>
 <div className={"menu-bottom"}><span>{header.menu.tagline}</span>
+<LangSwitch />
 <span>{brand}</span>
 </div>
 </nav>
@@ -54,7 +58,7 @@ export default async function Home({ searchParams }) {
 <section aria-labelledby={"piece-title"} className={"story motion-gallery network-gallery"} id={"piece"}><div className={"story-title page-width"}><h2 id={"piece-title"}>{gallery.title}</h2>
 </div>
 <div className={"network-brand"} aria-hidden={"true"}>{brand}</div>
-<div className={"gallery-window"} tabIndex={"0"} aria-label={"Photographies réelles : faites défiler pour parcourir la galerie"}><div className={"story-spread gallery-track"}><NetworkPhotos photos={gallery.photos.map(({ id, image, caption }) => ({ id, caption, src: src(image), alt: image.alt, width: image.width, height: image.height }))} />
+<div className={"gallery-window"} tabIndex={"0"} aria-label={t.gallery}><div className={"story-spread gallery-track"}><NetworkPhotos photos={gallery.photos.map(({ id, image, caption }) => ({ id, caption, src: src(image), alt: image.alt, width: image.width, height: image.height }))} enlargeLabel={t.enlarge} closeLabel={t.close} />
 </div>
 </div>
 </section>
@@ -129,20 +133,20 @@ export default async function Home({ searchParams }) {
 <a href={"#questions"}>{footer.questions}</a>
 </nav>
 </div>
-<div className={"campaign-nav-pair"}><nav aria-label={"Réseaux sociaux"}><h3>{footer.social}</h3>
+<div className={"campaign-nav-pair"}><nav aria-label={t.social}><h3>{footer.social}</h3>
 <a href={settings.instagramUrl} target={"_blank"} rel={"noopener noreferrer"}>{`${footer.instagram} ↗`}</a>
 </nav>
-<nav aria-label={"Contact"}><h3>{footer.contactTitle}</h3>
+<nav aria-label={t.contact}><h3>{footer.contactTitle}</h3>
 <a {...whatsappLink}>{`${footer.contact} ↗`}</a>
-<a href="/mentions-legales">{legalTitles["mentions-legales"] ?? "Mentions légales"}</a>
-<a href="/politique-de-confidentialite">{legalTitles["politique-de-confidentialite"] ?? "Politique de confidentialité"}</a>
+<a href={localePath(locale, "/mentions-legales")}>{legalTitles["mentions-legales"] ?? t.legalNotice}</a>
+<a href={localePath(locale, "/politique-de-confidentialite")}>{legalTitles["politique-de-confidentialite"] ?? t.privacy}</a>
 </nav>
 </div>
 </div>
 <div className={"campaign-wordmark"} aria-hidden={"true"}>{brand}</div>
 <img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} /></div>
 </footer>
-<a className={"whatsapp-pill"} aria-label={"Contacter sur WhatsApp"} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{"Contacter"}</span></a>
+<a className={"whatsapp-pill"} aria-label={t.whatsapp} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{settings.ui.contact}</span></a>
 <SiteScripts />
 </>;
 }

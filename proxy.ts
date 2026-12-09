@@ -9,18 +9,26 @@ import { cardsClient, cardsConfig } from "./lib/cards";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Langue du site public : /en… en anglais, le reste en français. Les pages la lisent
+  // dans ces en-têtes (app/(site)/i18n.js), toujours réécrits ici.
+  const english = pathname === "/en" || pathname.startsWith("/en/");
+  const headers = new Headers(request.headers);
+  headers.set("x-site-locale", english ? "en" : "fr");
+  headers.set("x-site-path", english ? pathname.slice(3) || "/" : pathname);
+  const next = () => NextResponse.next({ request: { headers } });
+  if (english) return next();
   // Une carte a deux ou trois segments : le reste ne touche pas aux cartes.
   const segments = pathname.split("/").filter(Boolean).length;
-  if (segments < 2 || segments > 3) return NextResponse.next();
+  if (segments < 2 || segments > 3) return next();
   const config = await cardsConfig();
-  if (config === null) return NextResponse.next();
+  if (config === null) return next();
   const route = matchCardRoute(pathname, config);
-  if (route === null) return NextResponse.next();
+  if (route === null) return next();
   if (route.kind === "short") {
     const target = await cardsClient()
       .resolveShort(route.code)
       .catch(() => null);
-    if (target === null) return NextResponse.next();
+    if (target === null) return next();
     return NextResponse.redirect(
       new URL(
         shortLinkTarget(target.path, route.consent, request.nextUrl.searchParams),

@@ -45,7 +45,7 @@ function inTile(tile, box) {
 }
 
 /** photo : { src, alt, name, width, height } ; tile : le bouton de la vignette ; onClosed : après la fermeture. */
-export default function PhotoViewer({ photo, tile, onClosed }) {
+export default function PhotoViewer({ photo, tile, onClosed, closeLabel }) {
   const image = useRef(null);
   const backdrop = useRef(null);
   const closing = useRef(false);
@@ -115,7 +115,7 @@ export default function PhotoViewer({ photo, tile, onClosed }) {
       style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} />
     <p className="creations-viewer-name">{photo.name}</p>
-    <button type="button" className="creations-viewer-close" onClick={close} aria-label="Fermer">
+    <button type="button" className="creations-viewer-close" onClick={close} aria-label={closeLabel}>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
     </button>
   </div>, document.body);

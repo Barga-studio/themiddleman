@@ -1,11 +1,12 @@
 import type { Field } from "payload";
 
-/** Texte d'une ligne, obligatoire sauf mention contraire. */
-export const text = (name: string, label: string, required = true): Field => ({
+/** Texte d'une ligne, obligatoire et traduit (une valeur par langue) sauf mention contraire. */
+export const text = (name: string, label: string, required = true, localized = true): Field => ({
   name,
   type: "text",
   label,
   required,
+  localized,
 });
 
 /** Titre ou paragraphe sur plusieurs lignes, avec mots en italique. */
@@ -14,6 +15,7 @@ export const lines = (name: string, label: string): Field => ({
   type: "textarea",
   label,
   required: true,
+  localized: true,
   admin: {
     description:
       "Chaque ligne du champ devient une ligne à l'écran. Entourez des mots d'astérisques pour les mettre en italique doré : *la pièce.*",

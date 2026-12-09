@@ -40,7 +40,7 @@ function setBackgroundInert(value){outside.forEach(el=>{if(el)el.inert=value;});
 function closeMenu(destination=null){
  if(!menuOpen)return;
  menuOpen=false;menuMotion?.kill();nav.inert=true;
- menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Ouvrir le menu');
+ menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',menu.dataset.labelOpen);
  menu.focus({preventScroll:true});
  const finish=()=>{
   nav.classList.remove('is-open');document.documentElement.classList.remove('menu-open');setBackgroundInert(false);runtime.lenis?.start();
@@ -54,7 +54,7 @@ function closeMenu(destination=null){
 function openMenu(){
  showHeader();menuMotion?.kill();menuOpen=true;nav.inert=false;setBackgroundInert(true);
  document.documentElement.classList.add('menu-open');nav.classList.add('is-open');runtime.lenis?.stop();
- menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Fermer le menu');
+ menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label',menu.dataset.labelClose);
  gsap.set(nav,{clipPath:'inset(0 0 0% 0)'});
  if(reduced.matches){gsap.set([...menuLinks,menuBottom],{opacity:1,y:0});menuLinks[0].focus({preventScroll:true});return;}
  menuMotion=gsap.timeline().fromTo(nav,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.75,ease:'power3.inOut'},0)
@@ -68,7 +68,7 @@ document.addEventListener('keydown',event=>{
  if(!menuOpen)return;
  if(event.key==='Escape'){event.preventDefault();closeMenu();}
  if(event.key==='Tab'){
-  const controls=[menu,...menuLinks],i=controls.indexOf(document.activeElement);
+  const controls=[menu,...menuLinks,...$$('a',menuBottom)],i=controls.indexOf(document.activeElement);
   event.preventDefault();controls[(i+(event.shiftKey?-1:1)+controls.length)%controls.length].focus();
  }
 });

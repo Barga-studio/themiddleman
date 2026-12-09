@@ -25,6 +25,7 @@ export const Media: CollectionConfig = {
       type: "text",
       label: "Texte alternatif",
       required: true,
+      localized: true,
     },
   ],
 };

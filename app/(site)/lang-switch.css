@@ -1,0 +1,11 @@
+/* Choix de langue discret : capitales espacées, la langue en cours en ivoire, l'autre en retrait. */
+.lang-switch{display:inline-flex;align-items:center;font-family:'Libre Caslon Text',Georgia,serif;font-size:11px;letter-spacing:.13em;line-height:1;color:#bbb3a5}
+.lang-switch>span{display:inline-flex;align-items:center}
+.lang-switch span[aria-hidden]{margin:0 8px;color:#433a2c}
+.lang-switch a{color:inherit;text-decoration:none;padding:8px 0;transition:color .3s ease}
+.lang-switch a[aria-current]{color:#eee8db}
+.lang-switch a:hover{color:#bda680}
+.lang-switch a:focus-visible{outline:1px solid #bda680;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.lang-switch a{transition:none}}
+/* Dans le bas du menu : aligné sur le texte voisin malgré la zone de clic. */
+.menu-bottom .lang-switch{margin:-8px 0}

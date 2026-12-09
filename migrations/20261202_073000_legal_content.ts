@@ -1,7 +1,11 @@
-import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { randomBytes } from "node:crypto";
+
+import { sql, type MigrateDownArgs, type MigrateUpArgs } from "@payloadcms/db-postgres";
 
 // Pages légales au passage au CMS (2 décembre 2026), recopiées telles quelles
 // (textes provisoires). Figé : le contenu se change ensuite dans l'admin.
+// En SQL, sans l'API de Payload, pour s'exécuter sur le schéma de son époque
+// quelle que soit la configuration actuelle (voir 20261201_230000_initial_content).
 
 const PAGES = [
   {
@@ -29,21 +33,20 @@ const PAGES = [
   },
 ] as const;
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+export async function up({ db }: MigrateUpArgs): Promise<void> {
   for (const page of PAGES) {
-    await payload.create({
-      collection: "legal-pages",
-      req,
-      data: {
-        slug: page.slug,
-        title: page.title,
-        provisional: true,
-        sections: page.sections.map(([title, text]) => ({ title, text })),
-      },
-    });
+    const result = await db.execute(sql`
+      INSERT INTO "legal_pages" ("title", "slug", "provisional", "updated_at", "created_at")
+      VALUES (${page.title}, ${page.slug}, true, now(), now()) RETURNING "id"`);
+    const { id } = (result as unknown as { rows: { id: number }[] }).rows[0];
+    for (const [index, [title, text]] of page.sections.entries()) {
+      await db.execute(sql`
+        INSERT INTO "legal_pages_sections" ("_order", "_parent_id", "id", "title", "text")
+        VALUES (${index + 1}, ${id}, ${randomBytes(12).toString("hex")}, ${title}, ${text})`);
+    }
   }
 }
 
-export async function down({ payload, req }: MigrateDownArgs): Promise<void> {
-  await payload.delete({ collection: "legal-pages", where: {}, req });
+export async function down({ db }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`DELETE FROM "legal_pages"`);
 }
