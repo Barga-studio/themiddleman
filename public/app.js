@@ -97,14 +97,7 @@ window.addEventListener('scroll',updateHeader,{passive:true});
 window.addEventListener('pageshow',()=>{previousHeaderY=Math.max(0,scrollY);updateHeader();});
 updateHeader();
 
-// Les seules fenêtres modales servent à agrandir une photo ou consulter la confidentialité.
-function openDialog(id){const d=$(id);d.showModal();}
-$$('.network-open').forEach(button=>button.addEventListener('click',()=>{
- const source=$('img',button),dialog=$('#photo-dialog');
- $('img',dialog).src=source.src;$('img',dialog).alt=source.alt;
- $('p',dialog).textContent=button.parentElement.querySelector('figcaption').textContent;
- dialog.setAttribute('aria-label','Photographie de la galerie');openDialog('#photo-dialog');
-}));
+// Les photos de la galerie s'ouvrent en plein écran via app/(site)/network-photos.jsx.
 // Questions : la réponse se déplie et se replie en douceur ; sans JS ou en mouvement réduit,
 // le <details> natif s'ouvre d'un coup.
 $$('.question-list details').forEach(details=>{
