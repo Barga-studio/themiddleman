@@ -132,7 +132,7 @@ export default async function Home({ searchParams }) {
 <a href={"#questions"}>{footer.questions}</a>
 </nav>
 </div>
-<div className={"campaign-nav-pair"}><nav aria-label={t.social}><h3>{footer.social}</h3>
+<div className={"campaign-end"}><div className={"campaign-nav-pair"}><nav aria-label={t.social}><h3>{footer.social}</h3>
 <a href={settings.instagramUrl} target={"_blank"} rel={"noopener noreferrer"}>{footer.instagram}</a>
 </nav>
 <nav aria-label={t.contact}><h3>{footer.contactTitle}</h3>
@@ -141,10 +141,11 @@ export default async function Home({ searchParams }) {
 <a href={localePath(locale, "/politique-de-confidentialite")}>{legalTitles["politique-de-confidentialite"] ?? t.privacy}</a>
 </nav>
 </div>
+<BargaCredit />
+</div>
 </div>
 <div className={"campaign-wordmark"} aria-hidden={"true"}>{brand}</div>
-<img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} />
-<BargaCredit /></div>
+<img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} /></div>
 </footer>
 <a className={"whatsapp-pill"} aria-label={t.whatsapp} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{settings.ui.contact}</span></a>
 <SiteScripts />
