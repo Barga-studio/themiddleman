@@ -19,7 +19,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@barga-studio/platform": "0.3.0",
+    "@barga-studio/platform": "0.4.0",
     "@payloadcms/db-postgres": "3.90.0",
     "@payloadcms/live-preview-react": "3.90.0",
     "@payloadcms/next": "3.90.0",

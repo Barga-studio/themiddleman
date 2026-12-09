@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@barga-studio/platform':
-        specifier: 0.3.0
-        version: 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 0.4.0
+        version: 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@payloadcms/db-postgres':
         specifier: 3.90.0
         version: 3.90.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))
@@ -153,8 +153,8 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
-  '@barga-studio/platform-agent@0.3.0':
-    resolution: {integrity: sha512-U0X5vi76Avgfx3uxuja8xK7xy6HySQ6NfqDq3HLlTKfswP8i7k9u71v8OT0Dh3T+R+zVngjUhpvy0+T6MER3wA==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-agent/0.3.0/3ba7a8c4c36a2e06db246c2d801593f81efc8e75}
+  '@barga-studio/platform-agent@0.4.0':
+    resolution: {integrity: sha512-mltPt+jsWVMyFEDMxNevrwQRKqEMBzxpUNy6K1AnlrVxVpPs47h3pFRUH4nuM0xlDGCUW1uPGkYr7CuLhmfz1A==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-agent/0.4.0/4f0d7b469ba40fb3ebcfb7786d47f1b7408cbb08}
     engines: {node: 24.18.0}
     peerDependencies:
       '@payloadcms/next': '>=3.90.0 <4'
@@ -163,34 +163,15 @@ packages:
       payload: '>=3.90.0 <4'
       react: 19.2.x
 
-  '@barga-studio/platform-auth@0.3.0':
-    resolution: {integrity: sha512-QXAi2ovLIFDlKuQ4V36yuM7kYV1amWIVe30h/tkhnrzIL4W1KT+2hwcECjWKb1JL5IhvLtu07atLxfk7467TUw==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-auth/0.3.0/de28e02697a520e1638715b88013db4d6218e005}
+  '@barga-studio/platform-auth@0.4.0':
+    resolution: {integrity: sha512-Hco+gqArW9/NlvsYj1MKpWSztH8FNG0Jluj6TTa+pi2evk/rVDOhKuFKgxNkJPhMehDq44AQOiRKpM3+qW8U5w==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-auth/0.4.0/6150503eed5876999b1cc87ad877d8d9f1cdcdda}
     engines: {node: 24.18.0}
     peerDependencies:
       payload: '>=3.90.0 <4'
       react: 19.2.x
 
-  '@barga-studio/platform-cards@0.3.0':
-    resolution: {integrity: sha512-4crVSyYTI2CoVAuyUTsr0imdcBwQvF96qs5PvifO7kNweUDNjwzBdUtPSNPJdsQaH0oJiT1Px0csOSk9kQ1CZg==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-cards/0.3.0/b9c032085f50dd7802afebeafe611de2712bffc1}
-    engines: {node: 24.18.0}
-    peerDependencies:
-      '@payloadcms/next': '>=3.90.0 <4'
-      '@payloadcms/ui': '>=3.90.0 <4'
-      next: 16.x
-      payload: '>=3.90.0 <4'
-      react: 19.2.x
-    peerDependenciesMeta:
-      '@payloadcms/next':
-        optional: true
-      '@payloadcms/ui':
-        optional: true
-      next:
-        optional: true
-      payload:
-        optional: true
-
-  '@barga-studio/platform-seo@0.3.0':
-    resolution: {integrity: sha512-1ZKTm76TBepA9Zo+Xe8wMoZVKcXk6M/CCajswwuHRduJAMDXhWjK6zV2T4CbMNcHoZVVIB9rNwlQf+BWW/Xnag==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-seo/0.3.0/1319d8e77f8bc1d099f2ba18e4953d371f3430be}
+  '@barga-studio/platform-cards@0.4.0':
+    resolution: {integrity: sha512-9enCqCtIZUYZKIU+LLVeibKi042bNPcuhbKcpJ+K5U2bT06rM2rXwYXhY0w0KPt8QuxOP7Wvz1IFPTIxyNakqQ==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-cards/0.4.0/2ce4de2b461a42e31bb307449c8d26830a30a87e}
     engines: {node: 24.18.0}
     peerDependencies:
       '@payloadcms/next': '>=3.90.0 <4'
@@ -199,8 +180,8 @@ packages:
       payload: '>=3.90.0 <4'
       react: 19.2.x
 
-  '@barga-studio/platform-social@0.3.0':
-    resolution: {integrity: sha512-PkJuupyxT0dq+dIeI5JNEg8qeXupANBiH/uXceDrzqGmuib9OWsJ4NUX4UfBF4EfF7pjhhRGXHALp/ViVnKbUA==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-social/0.3.0/60240e7b1013199581dc5ff72d068f16d5bd0fb2}
+  '@barga-studio/platform-seo@0.4.0':
+    resolution: {integrity: sha512-zP1mToKkBLbbFjcbnQIafEXMo7WYpX0JE3Tq24L528VPKbW5RjeFqHeKoJLDOzixhqRZA1Ghk1qeEHIny5FazQ==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-seo/0.4.0/adadce24238ddb1edcb7b4e6f96528eb58d59dcc}
     engines: {node: 24.18.0}
     peerDependencies:
       '@payloadcms/next': '>=3.90.0 <4'
@@ -209,8 +190,18 @@ packages:
       payload: '>=3.90.0 <4'
       react: 19.2.x
 
-  '@barga-studio/platform@0.3.0':
-    resolution: {integrity: sha512-/+SPQrevgfk9flK6OmDJ9xzTgEgrjtVs8fmJ1YNVofgz/gyu9qwtN4/3ZsExLYehRXbO92MzKLHFnxTydNkqPA==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform/0.3.0/c6270dba90651f6f3234fdff43b7e68c0019e5b1}
+  '@barga-studio/platform-social@0.4.0':
+    resolution: {integrity: sha512-ZoBC02xnohlA9Nw4We0O1wdrYKx+aV6opHbVnFL26BC7wiVE4PbQjpiEiRuZGXOeEOolJ4B9xYuR91pmbNIqrg==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform-social/0.4.0/f75f013bf05d2cf3296d984ed8da3aea9c1ab82a}
+    engines: {node: 24.18.0}
+    peerDependencies:
+      '@payloadcms/next': '>=3.90.0 <4'
+      '@payloadcms/ui': '>=3.90.0 <4'
+      next: 16.x
+      payload: '>=3.90.0 <4'
+      react: 19.2.x
+
+  '@barga-studio/platform@0.4.0':
+    resolution: {integrity: sha512-H/mWJIV4Po5dgX0V49Al1Nw9vQ/RcrTZvjrgZoJhnfsI9Zd0cJJFjuJwR2BOIuRALHNGo9ouMmz5XdoEnICBIA==, tarball: https://npm.pkg.github.com/download/@barga-studio/platform/0.4.0/dc71a55d4851bb587e395d1a28effd8c4f7f6d28}
     engines: {node: 24.18.0}
     hasBin: true
     peerDependencies:
@@ -220,9 +211,6 @@ packages:
       payload: '>=3.90.0 <4'
       react: 19.2.x
       react-dom: 19.2.x
-    peerDependenciesMeta:
-      next:
-        optional: true
 
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
@@ -2685,10 +2673,10 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@barga-studio/platform-agent@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
+  '@barga-studio/platform-agent@0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
     dependencies:
-      '@barga-studio/platform-seo': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
-      '@barga-studio/platform-social': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-seo': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-social': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
       '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
@@ -2701,29 +2689,28 @@ snapshots:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@barga-studio/platform-auth@0.3.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
+  '@barga-studio/platform-auth@0.4.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
     dependencies:
       openid-client: 6.8.8
       payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
       react: 19.2.8
 
-  '@barga-studio/platform-cards@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@barga-studio/platform-cards@0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@payloadcms/live-preview-react': 3.90.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      passkit-generator: 3.7.0
-      qrcode: 1.5.4
-      react: 19.2.8
-      sharp: 0.35.5(@types/node@24.13.3)
-    optionalDependencies:
       '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
+      passkit-generator: 3.7.0
       payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
+      qrcode: 1.5.4
+      react: 19.2.8
+      sharp: 0.35.5(@types/node@24.13.3)
     transitivePeerDependencies:
       - '@types/node'
       - react-dom
 
-  '@barga-studio/platform-seo@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
+  '@barga-studio/platform-seo@0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
     dependencies:
       '@ai-sdk/anthropic': 4.0.87(zod@4.6.7)
       '@ai-sdk/google': 4.0.104(zod@4.6.7)
@@ -2737,7 +2724,7 @@ snapshots:
       react: 19.2.8
       zod: 4.6.7
 
-  '@barga-studio/platform-social@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
+  '@barga-studio/platform-social@0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)':
     dependencies:
       '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
@@ -2745,21 +2732,20 @@ snapshots:
       payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
       react: 19.2.8
 
-  '@barga-studio/platform@0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@barga-studio/platform@0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@barga-studio/platform-agent': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
-      '@barga-studio/platform-auth': 0.3.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
-      '@barga-studio/platform-cards': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@barga-studio/platform-seo': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
-      '@barga-studio/platform-social': 0.3.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-agent': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-auth': 0.4.0(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-cards': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@types/node@24.13.3)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@barga-studio/platform-seo': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
+      '@barga-studio/platform-social': 0.4.0(@payloadcms/next@3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(@payloadcms/ui@3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3))(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react@19.2.8)
       '@payloadcms/next': 3.90.0(@types/react@19.2.18)(graphql@16.14.2)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
       '@payloadcms/translations': 3.90.0
       '@payloadcms/ui': 3.90.0(@types/react@19.2.18)(monaco-editor@0.58.0)(next@16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4))(payload@3.90.0(graphql@16.14.2)(typescript@5.8.3))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@5.8.3)
+      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
       payload: 3.90.0(graphql@16.14.2)(typescript@5.8.3)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
-    optionalDependencies:
-      next: 16.4.6(@types/node@24.13.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.77.4)
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - '@types/node'

@@ -22,6 +22,7 @@ import { BargaSiteSwitcher as BargaSiteSwitcher_e36c154db3a934d019a328e11a11b608
 import { BargaThemeProvider as BargaThemeProvider_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
 import { BargaDashboardView as BargaDashboardView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
 import { BargaSettingsView as BargaSettingsView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
+import { BargaEnvironmentView as BargaEnvironmentView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
 import { SeoPagesView as SeoPagesView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
 import { SeoWizardView as SeoWizardView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
 import { SeoPageView as SeoPageView_e36c154db3a934d019a328e11a11b608 } from '@barga-studio/platform/admin'
@@ -71,6 +72,7 @@ export const importMap = {
   "@barga-studio/platform/admin#BargaThemeProvider": BargaThemeProvider_e36c154db3a934d019a328e11a11b608,
   "@barga-studio/platform/admin#BargaDashboardView": BargaDashboardView_e36c154db3a934d019a328e11a11b608,
   "@barga-studio/platform/admin#BargaSettingsView": BargaSettingsView_e36c154db3a934d019a328e11a11b608,
+  "@barga-studio/platform/admin#BargaEnvironmentView": BargaEnvironmentView_e36c154db3a934d019a328e11a11b608,
   "@barga-studio/platform/admin#SeoPagesView": SeoPagesView_e36c154db3a934d019a328e11a11b608,
   "@barga-studio/platform/admin#SeoWizardView": SeoWizardView_e36c154db3a934d019a328e11a11b608,
   "@barga-studio/platform/admin#SeoPageView": SeoPageView_e36c154db3a934d019a328e11a11b608,
