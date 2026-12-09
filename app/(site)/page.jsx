@@ -1,3 +1,4 @@
+import BargaCredit from "./barga-credit";
 import ContactProposals from "./contact-proposals";
 import NetworkPhotos from "./network-photos";
 import HeroIntro from "./hero-intro";
@@ -36,8 +37,8 @@ export default async function Home({ searchParams }) {
 </button>
 </div>
 <nav aria-label={t.mainNav} className={"nav"} id={"navigation"} inert={true}><div className={"menu-links"}><a href={"#piece"}>{header.menu.pieces}</a>
-<a href={"#volume"}>{header.menu.inspiration}</a>
 <a href={"#sur-mesure"}>{header.menu.custom}</a>
+<a data-target={"#portrait-2, #portrait-1"} href={"#portrait-2"}>{header.menu.inspiration}</a>
 <a href={"#projet"}>{header.menu.project}</a>
 </div>
 <div className={"menu-bottom"}><span>{header.menu.tagline}</span>
@@ -134,17 +135,18 @@ export default async function Home({ searchParams }) {
 </nav>
 </div>
 <div className={"campaign-nav-pair"}><nav aria-label={t.social}><h3>{footer.social}</h3>
-<a href={settings.instagramUrl} target={"_blank"} rel={"noopener noreferrer"}>{`${footer.instagram} ↗`}</a>
+<a href={settings.instagramUrl} target={"_blank"} rel={"noopener noreferrer"}>{footer.instagram}</a>
 </nav>
 <nav aria-label={t.contact}><h3>{footer.contactTitle}</h3>
-<a {...whatsappLink}>{`${footer.contact} ↗`}</a>
+<a {...whatsappLink}>{footer.contact}</a>
 <a href={localePath(locale, "/mentions-legales")}>{legalTitles["mentions-legales"] ?? t.legalNotice}</a>
 <a href={localePath(locale, "/politique-de-confidentialite")}>{legalTitles["politique-de-confidentialite"] ?? t.privacy}</a>
 </nav>
 </div>
 </div>
 <div className={"campaign-wordmark"} aria-hidden={"true"}>{brand}</div>
-<img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} /></div>
+<img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} />
+<BargaCredit /></div>
 </footer>
 <a className={"whatsapp-pill"} aria-label={t.whatsapp} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{settings.ui.contact}</span></a>
 <SiteScripts />

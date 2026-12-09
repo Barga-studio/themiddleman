@@ -12,6 +12,7 @@ import * as migration_20261203_160246_creations_button from './20261203_160246_c
 import * as migration_20261208_191432_creations_drafts from './20261208_191432_creations_drafts';
 import * as migration_20261209_130000_localization from './20261209_130000_localization';
 import * as migration_20261209_130100_english_content from './20261209_130100_english_content';
+import * as migration_20261209_140000_menu_sections from './20261209_140000_menu_sections';
 
 export const migrations = [
   {
@@ -83,5 +84,10 @@ export const migrations = [
     up: migration_20261209_130100_english_content.up,
     down: migration_20261209_130100_english_content.down,
     name: '20261209_130100_english_content',
+  },
+  {
+    up: migration_20261209_140000_menu_sections.up,
+    down: migration_20261209_140000_menu_sections.down,
+    name: '20261209_140000_menu_sections',
   },
 ];

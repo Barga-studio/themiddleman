@@ -45,7 +45,7 @@ function closeMenu(destination=null){
  const finish=()=>{
   nav.classList.remove('is-open');document.documentElement.classList.remove('menu-open');setBackgroundInert(false);runtime.lenis?.start();
   gsap.set(nav,{clearProps:'all'});gsap.set([...menuLinks,menuBottom],{clearProps:'all'});
-  if(destination){const target=$(destination);if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(runtime.lenis)runtime.lenis.scrollTo(target,{offset:-85});else target.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});}}
+  if(destination){const target=$$(destination).find(el=>el.offsetParent);if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});if(runtime.lenis)runtime.lenis.scrollTo(target,{offset:-85});else target.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});}}
  };
  if(reduced.matches){finish();return;}
  menuMotion=gsap.timeline({onComplete:finish}).to([...menuLinks,menuBottom],{opacity:0,y:-12,duration:.18,stagger:.025,ease:'power2.in'},0)
@@ -63,7 +63,7 @@ function openMenu(){
  .call(()=>{if(menuOpen&&document.activeElement===menu)menuLinks[0].focus({preventScroll:true});});
 }
 menu.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
-menuLinks.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();closeMenu(link.getAttribute('href'));}));
+menuLinks.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();closeMenu(link.dataset.target||link.getAttribute('href'));}));
 document.addEventListener('keydown',event=>{
  if(!menuOpen)return;
  if(event.key==='Escape'){event.preventDefault();closeMenu();}

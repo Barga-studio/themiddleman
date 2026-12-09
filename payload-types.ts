@@ -2218,8 +2218,8 @@ export interface Home {
     contact: string;
     menu: {
       pieces: string;
-      inspiration: string;
       custom: string;
+      inspiration: string;
       project: string;
       tagline: string;
     };
@@ -2685,8 +2685,8 @@ export interface HomeSelect<T extends boolean = true> {
           | T
           | {
               pieces?: T;
-              inspiration?: T;
               custom?: T;
+              inspiration?: T;
               project?: T;
               tagline?: T;
             };

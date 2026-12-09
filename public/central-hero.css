@@ -330,3 +330,11 @@ html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibi
 .whatsapp-pill{outline:1px solid transparent;outline-offset:0;transition:background-color .25s,opacity .35s,visibility .35s,outline-color .4s,outline-offset .6s cubic-bezier(.22,1,.36,1)}
 .whatsapp-pill:hover{background:#eee8db;outline-color:#bda680;outline-offset:5px}
 @media (prefers-reduced-motion:reduce){.text-link::before,.text-link::after,.inspiration-cta::before,.inspiration-cta::after,.whatsapp-pill{transition:none}}
+
+/* Signature Barga Studio, en bas à gauche du pied de page, au-dessus de la photo. */
+.barga-credit{position:absolute;z-index:3;left:max(5vw,24px);bottom:24px;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.01em;color:#fbf6ec;text-decoration:none;text-shadow:0 1px 10px rgba(9,8,7,.85)}
+.barga-credit:hover b,.barga-credit:focus-visible b{color:#ffd47a}
+.barga-credit svg{width:30px;height:auto;flex:none}
+.barga-credit small{font-size:inherit;color:#ece4d4}
+.barga-credit b{font-weight:400;color:#f2bd4f;transition:color .25s}
+@media(max-width:767px){.barga-credit{bottom:20px;left:22px;font-size:12px}.barga-credit svg{width:26px}}
