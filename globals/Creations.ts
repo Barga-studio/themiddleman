@@ -7,7 +7,7 @@ import { image, text } from "./fields";
 export const Creations: GlobalConfig = {
   slug: "creations",
   label: "Page Créations",
-  admin: { group: "Contenus", livePreview: { url: "/creations?preview=1" } },
+  admin: { group: "Contenus", livePreview: { url: ({ locale }) => (locale.code === "en" ? "/en/creations?preview=1" : "/creations?preview=1") } },
   access: { read: () => true, update: platformAccess.write },
   versions: { drafts: { autosave: { interval: 400 } } },
   fields: [
@@ -21,6 +21,6 @@ export const Creations: GlobalConfig = {
       fields: [image("image", "Photo"), text("name", "Nom")],
     },
     text("button", "Bouton en bas de page"),
-    text("buttonUrl", "Lien du bouton (Instagram)"),
+    text("buttonUrl", "Lien du bouton (Instagram)", true, false),
   ],
 };

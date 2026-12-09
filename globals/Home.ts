@@ -9,7 +9,7 @@ export const Home: GlobalConfig = {
   slug: "home",
   label: "Page d'accueil",
   // Aperçu en direct : le site lit le brouillon, enregistré à chaque modification.
-  admin: { group: "Contenus", livePreview: { url: "/?preview=1" } },
+  admin: { group: "Contenus", livePreview: { url: ({ locale }) => (locale.code === "en" ? "/en?preview=1" : "/?preview=1") } },
   access: { read: () => true, update: platformAccess.write },
   versions: { drafts: { autosave: { interval: 400 } } },
   fields: [
@@ -106,7 +106,7 @@ export const Home: GlobalConfig = {
           label: "Dernières créations",
           fields: [
             lines("title", "Titre"),
-            text("linkUrl", "Lien du bouton (Instagram)"),
+            text("linkUrl", "Lien du bouton (Instagram)", true, false),
             {
               name: "mobile",
               type: "group",
@@ -157,7 +157,7 @@ export const Home: GlobalConfig = {
               labels: { singular: "Question", plural: "Questions" },
               fields: [
                 text("question", "Question"),
-                { name: "answer", type: "textarea", label: "Réponse", required: true },
+                { name: "answer", type: "textarea", label: "Réponse", required: true, localized: true },
               ],
             },
           ],

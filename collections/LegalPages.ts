@@ -20,7 +20,7 @@ export const LegalPages: CollectionConfig = {
     update: platformAccess.write,
   },
   fields: [
-    { name: "title", type: "text", label: "Titre", required: true },
+    { name: "title", type: "text", label: "Titre", required: true, localized: true },
     {
       name: "slug",
       type: "select",
@@ -46,12 +46,13 @@ export const LegalPages: CollectionConfig = {
       label: "Sections",
       labels: { singular: "Section", plural: "Sections" },
       fields: [
-        { name: "title", type: "text", label: "Titre", required: true },
+        { name: "title", type: "text", label: "Titre", required: true, localized: true },
         {
           name: "text",
           type: "textarea",
           label: "Texte",
           required: true,
+          localized: true,
           admin: { description: "Une ligne vide sépare deux paragraphes." },
         },
       ],

@@ -4,7 +4,7 @@ import sketch from "./intro-sketch.json";
 // premier affichage, pendant que public/hero-intro.js charge l'assemblage 3D. Masqué sauf si le script
 // d'en-tête a posé html.intro-playing (à chaque chargement, mouvement non réduit).
 // Traits générés depuis le modèle Blender : source/blender/intro_93_v3.py.
-export default function HeroIntro() {
+export default function HeroIntro({ skipLabel }) {
   return (
     <div className="intro">
       <div className="intro-backdrop" />
@@ -22,7 +22,7 @@ export default function HeroIntro() {
         <canvas aria-hidden="true" className="intro-frames" height="1728" width="768" />
       </div>
       <button className="intro-skip" type="button">
-        {"Passer l’introduction"}
+        {skipLabel}
       </button>
     </div>
   );

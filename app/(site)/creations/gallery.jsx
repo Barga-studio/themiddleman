@@ -28,7 +28,7 @@ function inTile(tile, box) {
   return { transform: fromRect(image, box), clipPath: clip };
 }
 
-export default function Gallery({ items }) {
+export default function Gallery({ items, labels }) {
   const [open, setOpen] = useState(null);
   // Photos chargées : chacune apparaît en fondu dès que son image est prête.
   const [loaded, setLoaded] = useState(() => new Set());
@@ -104,7 +104,7 @@ export default function Gallery({ items }) {
   return <>
     <ul className="creations-grid">
       {items.map(({ id, src, image, name }, index) => <li key={id}>
-        <button type="button" className={`creations-tile${loaded.has(index) ? ' is-loaded' : ''}`} ref={el => { tiles.current[index] = el; }} onClick={() => setOpen(index)} aria-label={`Agrandir : ${name}`}>
+        <button type="button" className={`creations-tile${loaded.has(index) ? ' is-loaded' : ''}`} ref={el => { tiles.current[index] = el; }} onClick={() => setOpen(index)} aria-label={`${labels.enlarge} ${name}`}>
           <img src={src} alt={image.alt} width={image.width ?? undefined} height={image.height ?? undefined} loading={index < 4 ? 'eager' : 'lazy'} onLoad={() => markLoaded(index)} onError={() => markLoaded(index)} />
         </button>
       </li>)}
@@ -115,7 +115,7 @@ export default function Gallery({ items }) {
         style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} />
       <p className="creations-viewer-name">{current.name}</p>
-      <button type="button" className="creations-viewer-close" onClick={close} aria-label="Fermer">
+      <button type="button" className="creations-viewer-close" onClick={close} aria-label={labels.close}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
     </div> : null}

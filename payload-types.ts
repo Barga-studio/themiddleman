@@ -140,7 +140,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'en') | ('fr' | 'en')[];
   globals: {
     home: Home;
     creations: Creation;
@@ -165,7 +165,7 @@ export interface Config {
     'barga-agent-settings': BargaAgentSettingsSelect<false> | BargaAgentSettingsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
-  locale: null;
+  locale: 'fr' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -2408,6 +2408,17 @@ export interface SiteSetting {
     shareTitle: string;
     shareDescription: string;
   };
+  /**
+   * Petits textes communs à plusieurs pages.
+   */
+  ui: {
+    skipIntro: string;
+    contact: string;
+    home: string;
+    backToSite: string;
+    legalEyebrow: string;
+    provisionalNotice: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2851,6 +2862,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         description?: T;
         shareTitle?: T;
         shareDescription?: T;
+      };
+  ui?:
+    | T
+    | {
+        skipIntro?: T;
+        contact?: T;
+        home?: T;
+        backToSite?: T;
+        legalEyebrow?: T;
+        provisionalNotice?: T;
       };
   updatedAt?: T;
   createdAt?: T;

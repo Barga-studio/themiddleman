@@ -57,6 +57,15 @@ export default buildConfig({
   },
   collections: [Users, Media, LegalPages],
   globals: [Home, Creations, SiteSettings],
+  // Site en français (/) et en anglais (/en) : un texte vide en anglais affiche le français.
+  localization: {
+    locales: [
+      { code: "fr", label: "Français" },
+      { code: "en", label: "English" },
+    ],
+    defaultLocale: "fr",
+    fallback: true,
+  },
   // Tâches des modules exécutées par le serveur lui-même (instrumentation.ts),
   // toutes files confondues, programmations comprises.
   jobs: { autoRun: [{ allQueues: true }] },
