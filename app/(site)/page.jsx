@@ -1,4 +1,5 @@
 import ContactProposals from "./contact-proposals";
+import NetworkPhotos from "./network-photos";
 import HeroIntro from "./hero-intro";
 import { getContent, isPreview, Lines, src, whatsappUrl } from "./content";
 import { LABELS, localePath } from "./i18n";
@@ -6,6 +7,7 @@ import LangSwitch from "./lang-switch";
 import LivePreview from "./live-preview";
 import PersonalPiece from "./personal-piece";
 import SiteScripts from "./site-scripts";
+import InstagramIcon from "./instagram-icon";
 import WhatsAppIcon from "./whatsapp-icon";
 
 const PlusIcon = () => (
@@ -18,7 +20,7 @@ export default async function Home({ searchParams }) {
   const preview = await isPreview(searchParams);
   const { home, settings, legalTitles, locale } = await getContent(preview);
   const t = LABELS[locale];
-  const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer, original } = home;
+  const { header, hero, gallery, inspiration, journey, founder, contact, questions, footer } = home;
   const brand = settings.brand;
   const whatsapp = whatsappUrl(settings.whatsapp);
   // Sans numéro, les liens WhatsApp mènent à la section contact, qui l'indique.
@@ -47,8 +49,6 @@ export default async function Home({ searchParams }) {
 <main id={"contenu"}><div className={"hero-passage"}><section aria-labelledby={"hero-title"} className={"hero central-hero"} id={"accueil"}><div className={"hero-art"}><img alt={hero.image.alt} className={"hero-necklace"} decoding={"async"} fetchPriority={"high"} height={String(hero.image.height)} src={src(hero.image)} width={String(hero.image.width)} /></div>
 <div className={"hero-copy"}><h1 id={"hero-title"}>{hero.title}</h1>
 <p className={"hero-description"}>{hero.description}</p>
-<a className={"text-link hero-whatsapp"} {...whatsappLink}><WhatsAppIcon />{hero.cta}
-</a>
 </div>
 </section>
 <section className={"hero-statement"} aria-labelledby={"statement-title"}><h2 id={"statement-title"}><Lines text={hero.statement} />
@@ -58,9 +58,7 @@ export default async function Home({ searchParams }) {
 <section aria-labelledby={"piece-title"} className={"story motion-gallery network-gallery"} id={"piece"}><div className={"story-title page-width"}><h2 id={"piece-title"}>{gallery.title}</h2>
 </div>
 <div className={"network-brand"} aria-hidden={"true"}>{brand}</div>
-<div className={"gallery-window"} tabIndex={"0"} aria-label={t.gallery}><div className={"story-spread gallery-track"}>{gallery.photos.map((photo) => <figure className={"network-photo"} key={photo.id}><button type={"button"} className={"network-open"} aria-label={`${t.enlarge} ${photo.caption}`}><img src={src(photo.image)} alt={photo.image.alt} width={String(photo.image.width)} height={String(photo.image.height)} loading={"lazy"} /></button>
-<figcaption>{photo.caption}</figcaption>
-</figure>)}
+<div className={"gallery-window"} tabIndex={"0"} aria-label={t.gallery}><div className={"story-spread gallery-track"}><NetworkPhotos photos={gallery.photos.map(({ id, image, caption }) => ({ id, caption, src: src(image), alt: image.alt, width: image.width, height: image.height }))} enlargeLabel={t.enlarge} closeLabel={t.close} />
 </div>
 </div>
 </section>
@@ -88,7 +86,7 @@ export default async function Home({ searchParams }) {
 <h3><Lines text={founder.mobile.subtitle} /></h3>
 <p>{founder.mobile.text}</p>
 {founder.mobile.note ? <small>{founder.mobile.note}</small> : null}
-<a className={"text-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{founder.mobile.link}</a>
+<a className={"text-link instagram-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}><InstagramIcon />{founder.mobile.link}</a>
 </div>
 <span className={"signature-foot"}>{founder.mobile.foot}</span>
 </section>
@@ -103,7 +101,7 @@ export default async function Home({ searchParams }) {
 <div className={"founder-copy"}><h3>{founder.desktop.subtitle}</h3>
 <p>{founder.desktop.text}</p>
 {founder.desktop.note ? <small>{founder.desktop.note}</small> : null}
-<a className={"text-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}>{founder.desktop.link}</a>
+<a className={"text-link instagram-link"} href={founder.linkUrl} target={"_blank"} rel={"noopener noreferrer"}><InstagramIcon />{founder.desktop.link}</a>
 </div>
 </div>
 </div>
@@ -149,13 +147,6 @@ export default async function Home({ searchParams }) {
 <img className={"campaign-jewel"} src={src(footer.image)} width={String(footer.image.width)} height={String(footer.image.height)} loading={"lazy"} decoding={"async"} alt={footer.image.alt} /></div>
 </footer>
 <a className={"whatsapp-pill"} aria-label={t.whatsapp} {...whatsappLink}><WhatsAppIcon /><span aria-hidden={"true"}>{settings.ui.contact}</span></a>
-<dialog aria-label={t.originalPhoto} data-gallery-label={t.galleryPhoto} id={"photo-dialog"}><button aria-label={t.closePhoto} className={"dialog-close"}><svg aria-hidden={"true"} viewBox={"0 0 24 24"}><path d={"m6 6 12 12M18 6 6 18"}></path>
-</svg>
-</button>
-<img alt={original.image.alt} src={src(original.image)} /><p>{original.caption}</p>
-</dialog>
-
-
 <SiteScripts />
 </>;
 }

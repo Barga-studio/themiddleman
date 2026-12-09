@@ -131,6 +131,11 @@ html.lenis{scroll-behavior:auto!important}
  .network-gallery .story-title{padding-top:0;margin-bottom:32px}
 }
 @media(prefers-reduced-motion:reduce){.network-gallery{padding-bottom:220px}}
+/* Le mot « themiddleman21 » passe toujours pour un tiers sous le bas des photos, quelle que soit la
+   taille d'écran : placé depuis le haut (marge + titre + photo) plutôt que depuis le bas de la section. */
+.network-gallery{--photo-h:55svh;--brand-size:25vw;--title-block:calc(clamp(58px,6.5vw,96px)*1.04 + 40px)}
+.network-brand{font-size:var(--brand-size);bottom:auto;top:calc(var(--gallery-pad-top) + var(--title-block) + var(--photo-h) - var(--brand-size)*.85/3)}
+@media(max-width:767px){.network-gallery{--photo-h:52svh;--brand-size:48vw;--title-block:calc(58px*1.04 + 32px)}}
 
 /* Transparent navigation returns on upward scroll. */
 .header{position:fixed;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s ease,background-color .3s ease;transform:none;opacity:1}
@@ -223,8 +228,9 @@ html.lenis{scroll-behavior:auto!important}
 @media(max-width:767px){
  .founder-desktop{display:none}
  .founder-mobile{display:block}
- .founder-mobile h2{margin-top:76px}
- .founder-mobile .signature-note{margin-top:350px}
+ /* Titre remonté, texte descendu ; la photo (en absolu) ne bouge pas. */
+ .founder-mobile h2{margin-top:36px}
+ .founder-mobile .signature-note{margin-top:450px}
 }
 
 /* A photographic scroll story. The default is a readable static campaign. */
@@ -296,6 +302,10 @@ html.intro-playing .central-hero .hero-necklace{opacity:0}
 .hero-whatsapp .whatsapp-icon{width:19px;height:19px;color:#bda680}
 .whatsapp-pill{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:19;display:inline-flex;align-items:center;gap:12px;height:56px;box-sizing:border-box;padding:0 22px 0 18px;border-radius:28px;background:#eee8db;color:#17130e;font:14px/1 'Libre Caslon Text',Georgia,serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:background-color .25s,opacity .35s,visibility .35s}
 .whatsapp-pill .whatsapp-icon{width:22px;height:22px}
+/* Instagram : bouton « Voir plus de créations » */
+.text-link.instagram-link{display:inline-flex;align-items:center;gap:12px}
+.instagram-link .instagram-icon{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;color:#bda680}
+.instagram-icon .instagram-dot{fill:currentColor;stroke:none}
 .whatsapp-pill:hover{background:#d0bc98;color:#17130e}
 .whatsapp-pill:focus-visible{outline:2px solid #bda680;outline-offset:4px}
 html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibility:hidden}
@@ -307,3 +317,16 @@ html.menu-open .whatsapp-pill,html.hero-entering .whatsapp-pill{opacity:0;visibi
 .question-list details.is-closing summary svg{transform:none}
 .question-list details.is-closing>p{opacity:0;transition:opacity .25s ease}
 @media(prefers-reduced-motion:reduce){.question-list summary svg,.question-list details.is-closing>p{transition:none}}
+
+/* Survol des boutons (variante 2 « Aller-retour ») : le trait de repos sort par la droite, puis un fil
+   doré entre par la gauche. Le trait de repos est dessiné par ::before (une couleur pour tous les liens),
+   d'où la bordure transparente, qui garde sa place. La pastille reçoit un anneau doré. */
+.text-link,.inspiration-cta{position:relative;border-bottom-color:transparent!important}
+.text-link::before,.text-link::after,.inspiration-cta::before,.inspiration-cta::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none}
+.text-link::before,.inspiration-cta::before{background:#6e6451;transform-origin:right;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.text-link::after,.inspiration-cta::after{background:#bda680;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.65,0,.35,1) .3s}
+.text-link:hover::before,.text-link:focus-visible::before,.inspiration-cta:hover::before,.inspiration-cta:focus-visible::before{transform:scaleX(0)}
+.text-link:hover::after,.text-link:focus-visible::after,.inspiration-cta:hover::after,.inspiration-cta:focus-visible::after{transform:scaleX(1)}
+.whatsapp-pill{outline:1px solid transparent;outline-offset:0;transition:background-color .25s,opacity .35s,visibility .35s,outline-color .4s,outline-offset .6s cubic-bezier(.22,1,.36,1)}
+.whatsapp-pill:hover{background:#eee8db;outline-color:#bda680;outline-offset:5px}
+@media (prefers-reduced-motion:reduce){.text-link::before,.text-link::after,.inspiration-cta::before,.inspiration-cta::after,.whatsapp-pill{transition:none}}

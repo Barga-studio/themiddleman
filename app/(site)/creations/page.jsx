@@ -2,6 +2,7 @@ import { getContent, getCreations, isPreview, src, whatsappUrl } from "../conten
 import { LABELS, localePath } from "../i18n";
 import LangSwitch from "../lang-switch";
 import LivePreview from "../live-preview";
+import InstagramIcon from "../instagram-icon";
 import WhatsAppIcon from "../whatsapp-icon";
 import Gallery from "./gallery";
 import "./creations.css";
@@ -28,7 +29,7 @@ export default async function CreationsPage({ searchParams }) {
       <noscript><style>{".creations-tile{opacity:1!important}"}</style></noscript>
       <Gallery labels={{ enlarge: LABELS[locale].enlarge, close: LABELS[locale].close }} items={items.map(({ id, image, name }) => ({ id, name, src: src(image), image: { alt: image.alt, width: image.width, height: image.height } }))} />
       <div className="creations-actions">
-        <a className="text-link" href={buttonUrl} target="_blank" rel="noopener noreferrer">{button}</a>
+        <a className="text-link instagram-link" href={buttonUrl} target="_blank" rel="noopener noreferrer"><InstagramIcon />{button}</a>
         {whatsapp ? <a className="text-link hero-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{home.hero.cta}</a> : null}
       </div>
     </main>
