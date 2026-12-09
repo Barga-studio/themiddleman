@@ -41,9 +41,7 @@ export default async function Home({ searchParams }) {
 <a data-target={"#portrait-2, #portrait-1"} href={"#portrait-2"}>{header.menu.inspiration}</a>
 <a href={"#projet"}>{header.menu.project}</a>
 </div>
-<div className={"menu-bottom"}><span>{header.menu.tagline}</span>
-<LangSwitch />
-<span>{brand}</span>
+<div className={"menu-bottom"}><LangSwitch />
 </div>
 </nav>
 </header>

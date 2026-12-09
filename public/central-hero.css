@@ -74,14 +74,14 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .header .nav .menu-links a:after{display:none}
 .header .nav .menu-links a:hover{color:#bda680}
 .header .nav .menu-links a:focus-visible{outline:1px solid #bda680;outline-offset:8px}
-.menu-bottom{display:flex;justify-content:space-between;gap:24px;border-top:1px solid #453b2e;padding-top:24px;font-size:14px;color:#bdb2a1}
+.menu-bottom{display:flex;justify-content:flex-end;gap:24px;border-top:1px solid #453b2e;padding-top:24px;font-size:14px;color:#bdb2a1}
 .header .menu-button span{transition:transform .4s ease}
 .header .menu-button[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
 .header .menu-button[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 @media(max-width:767px){
 .header .nav{inset:0;width:100vw;max-width:none;height:100dvh;padding:115px 28px max(28px,env(safe-area-inset-bottom));gap:32px}
 .header .nav .menu-links{gap:14px}.header .nav .menu-links a{font-size:clamp(48px,12vw,74px);line-height:1.1}
-.menu-bottom{font-size:12px;line-height:1.6;flex-direction:column;gap:8px;padding-top:20px}
+.menu-bottom{font-size:12px;line-height:1.6;padding-top:20px}
 }
 @media(max-height:600px) and (min-width:768px){.header .nav{padding-top:100px;padding-bottom:20px}.header .nav .menu-links a{font-size:48px}.menu-bottom{padding-top:15px}}
 @media(prefers-reduced-motion:reduce){.header .menu-button span{transition:none}}
@@ -304,7 +304,7 @@ html.intro-playing .central-hero .hero-necklace{opacity:0}
 .whatsapp-pill .whatsapp-icon{width:22px;height:22px}
 /* Instagram : bouton « Voir plus de créations » */
 .text-link.instagram-link{display:inline-flex;align-items:center;gap:12px}
-.instagram-link .instagram-icon{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;color:#bda680}
+.instagram-link .instagram-icon{flex:none;position:relative;top:-2px;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;color:#bda680}
 .instagram-icon .instagram-dot{fill:currentColor;stroke:none}
 .whatsapp-pill:hover{background:#d0bc98;color:#17130e}
 .whatsapp-pill:focus-visible{outline:2px solid #bda680;outline-offset:4px}
