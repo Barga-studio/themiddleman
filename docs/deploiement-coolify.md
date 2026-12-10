@@ -12,7 +12,7 @@ Une seule application : site public, admin, API et tâches programmées des modu
    - contrôle de santé : chemin **`/api/barga/health`** ;
    - **une seule instance** : les tâches programmées tournent dans le serveur (`instrumentation.ts`), deux instances les lanceraient en double.
 3. **Stockage persistant** de l'application : un volume monté sur **`/app/media`** (images envoyées dans l'admin). À sauvegarder avec la base.
-4. **Domaine** en HTTPS (Coolify s'occupe du certificat). La plateforme refuse une adresse publique en `http://` en production.
+4. **Domaine** en HTTPS (Coolify s'occupe du certificat). La plateforme refuse une adresse publique en `http://` en production. Domaine `themiddleman21.com`, chez OVH : enregistrements A de `@` et `www` vers l'IP du serveur Coolify ; dans Coolify, Domains `https://www.themiddleman21.com,https://themiddleman21.com` avec « Direction » sur « Redirect to www ».
 
 ## 2. Variables
 
@@ -30,7 +30,7 @@ Toutes les valeurs secrètes passent par Coolify, jamais par le dépôt (il est 
 | --- | --- |
 | `DATABASE_URL` | Adresse interne de la base Coolify (`postgres://…`). |
 | `PAYLOAD_SECRET` | Chaîne aléatoire d'au moins 32 caractères (ex. `openssl rand -hex 32`). Ne plus la changer ensuite (sessions, liens signés). |
-| `SERVER_URL` | Adresse publique du site, ex. `https://www.themiddleman21.fr`. |
+| `SERVER_URL` | Adresse publique du site : `https://www.themiddleman21.com`. |
 | `BARGA_SITE_URL` | Même adresse. |
 | `BARGA_INTERNAL_URL` | `http://127.0.0.1:3000` (le site lit l'API des cartes sans repasser par Internet). |
 | `BARGA_SITE_ID` | `themiddleman` |

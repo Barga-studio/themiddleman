@@ -7,12 +7,13 @@ import { siteOrigin } from "../lib/site";
 
 export const dynamic = "force-dynamic";
 
-/** Accueil, pages légales définitives (en français et en anglais) et cartes de visite indexées. */
+/** Accueil, Créations, pages légales définitives (en français et en anglais) et cartes de visite indexées. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
   const payload = await getPayload({ config });
-  const [home, legal, cards] = await Promise.all([
+  const [home, creations, legal, cards] = await Promise.all([
     payload.findGlobal({ slug: "home", depth: 0 }),
+    payload.findGlobal({ slug: "creations", depth: 0 }),
     payload.find({
       collection: "legal-pages",
       where: { provisional: { not_equals: true } },
@@ -27,10 +28,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Chaque page en français (racine) et en anglais (/en), chacune annonçant l'autre.
   const bilingual = (path: string, lastModified: string | undefined) => {
     const languages = { fr: `${origin}${path}`, en: `${origin}/en${path === "/" ? "" : path}` };
-    return Object.values(languages).map((url) => ({ url, lastModified, alternates: { languages } }));
+    return Object.values(languages).map((url) => ({
+      url,
+      lastModified,
+      alternates: { languages: { ...languages, "x-default": languages.fr } },
+    }));
   };
   return [
     ...bilingual("/", home.updatedAt ?? undefined),
+    ...bilingual("/creations", creations.updatedAt ?? undefined),
     ...legal.docs.flatMap((page) => bilingual(`/${page.slug}`, page.updatedAt)),
     ...cards.map((entry) => ({
       url: entry.url,

@@ -36,6 +36,8 @@ export const LABELS = {
     legalNav: "Informations légales",
     legalNotice: "Mentions légales",
     privacy: "Politique de confidentialité",
+    // Description Google de la page Créations (pas de champ dédié dans le CMS).
+    creationsDescription: "Les créations themiddleman21 : pendentifs, chaînes et bijoux personnalisés, pensés autour d'un chiffre, d'initiales ou d'un symbole.",
   },
   en: {
     name: "English",
@@ -53,5 +55,6 @@ export const LABELS = {
     legalNav: "Legal information",
     legalNotice: "Legal notice",
     privacy: "Privacy policy",
+    creationsDescription: "themiddleman21 creations: pendants, chains and personalised jewellery built around a number, initials or a symbol.",
   },
 };

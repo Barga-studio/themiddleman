@@ -1,25 +1,52 @@
 import { siteOrigin } from '../../lib/site';
-import { getContent } from './content';
-import { getLocale, getPath, localePath } from './i18n';
+import { getContent, src, whatsappUrl } from './content';
+import { getPath, localePath } from './i18n';
+import JsonLd from './json-ld';
 import PageTransition from './page-transition';
 
 // Contenu lu dans le CMS à chaque requête : une publication se voit aussitôt.
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
- const [{ settings: { seo }, locale }, path] = await Promise.all([getContent(), getPath()]);
+ const [{ home, settings: { seo, brand }, locale }, path] = await Promise.all([getContent(), getPath()]);
+ // Image de partage : la photo du hero, en attendant une image dédiée.
+ const image = home.hero.image;
  return {
   metadataBase: new URL(siteOrigin()),
   title: seo.title,
   description: seo.description,
-  openGraph: { title: seo.shareTitle, description: seo.shareDescription, type: 'website', locale: locale === 'en' ? 'en_GB' : 'fr_FR' },
+  openGraph: {
+   title: seo.shareTitle, description: seo.shareDescription, type: 'website', siteName: brand,
+   url: localePath(locale, path), locale: locale === 'en' ? 'en_GB' : 'fr_FR',
+   images: [{ url: src(image), width: image.width, height: image.height, alt: image.alt }],
+  },
+  twitter: { card: 'summary_large_image' },
   // Chaque page existe en français (racine) et en anglais (/en).
   alternates: { canonical: localePath(locale, path), languages: { fr: path, en: localePath('en', path), 'x-default': path } },
  };
 }
-export const viewport = { themeColor: '#0c0c0b' };
+export const viewport = { themeColor: '#090807' };
+
+/** La marque (toutes les pages) et le site (accueil seulement, pour son nom dans Google). */
+function siteJsonLd({ settings, locale, path }) {
+ const origin = siteOrigin();
+ const whatsapp = whatsappUrl(settings.whatsapp);
+ const organization = {
+  '@type': 'Organization', '@id': `${origin}/#organization`, name: settings.brand, url: origin,
+  description: settings.seo.description,
+  sameAs: [settings.instagramUrl].filter(Boolean),
+  ...(whatsapp ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: whatsapp, availableLanguage: ['fr', 'en'] } } : {}),
+ };
+ const website = {
+  '@type': 'WebSite', '@id': `${origin}/#website`, name: settings.brand, url: origin,
+  inLanguage: locale === 'en' ? 'en-GB' : 'fr-FR', publisher: { '@id': `${origin}/#organization` },
+ };
+ return { '@context': 'https://schema.org', '@graph': path === '/' ? [organization, website] : [organization] };
+}
 export default async function RootLayout({children}) {
- return <html lang={await getLocale()} suppressHydrationWarning><head>
+ const [{ settings, locale }, path] = await Promise.all([getContent(), getPath()]);
+ return <html lang={locale} suppressHydrationWarning><head>
+<JsonLd data={siteJsonLd({ settings, locale, path })} />
 <link rel="preload" href="/assets/fonts/instrument-serif-regular.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
 <link rel="stylesheet" href="/styles-v3.css" />
 <link rel="stylesheet" href="/typography.css" />

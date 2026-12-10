@@ -1,6 +1,8 @@
 import { getContent, getCreations, isPreview, src, whatsappUrl } from "../content";
 import { LABELS, localePath } from "../i18n";
+import { siteOrigin } from "../../../lib/site";
 import LangSwitch from "../lang-switch";
+import JsonLd from "../json-ld";
 import LivePreview from "../live-preview";
 import InstagramIcon from "../instagram-icon";
 import WhatsAppIcon from "../whatsapp-icon";
@@ -8,8 +10,9 @@ import Gallery from "./gallery";
 import "./creations.css";
 
 export async function generateMetadata() {
-  const { home, settings } = await getContent();
-  return { title: `${home.header.creations} — ${settings.brand}` };
+  const { home, settings, locale } = await getContent();
+  const title = `${home.header.creations} — ${settings.brand}`;
+  return { title, description: LABELS[locale].creationsDescription };
 }
 
 export default async function CreationsPage({ searchParams }) {
@@ -17,7 +20,19 @@ export default async function CreationsPage({ searchParams }) {
   const [{ items = [], button, buttonUrl }, { home, settings, locale }] = await Promise.all([getCreations(preview), getContent(preview)]);
   const whatsapp = whatsappUrl(settings.whatsapp);
   const homeHref = localePath(locale, "/");
+  const origin = siteOrigin();
+  const pageUrl = `${origin}${localePath(locale, "/creations")}`;
+  const jsonLd = { "@context": "https://schema.org", "@graph": [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: settings.ui.home, item: `${origin}${homeHref}` },
+      { "@type": "ListItem", position: 2, name: home.header.creations, item: pageUrl },
+    ] },
+    { "@type": "ImageGallery", name: home.header.creations, url: pageUrl, inLanguage: locale === "en" ? "en-GB" : "fr-FR",
+      publisher: { "@id": `${origin}/#organization` },
+      image: items.map(({ image, name }) => ({ "@type": "ImageObject", contentUrl: `${origin}${src(image)}`, name, caption: image.alt, width: image.width, height: image.height })) },
+  ] };
   return <div className="creations-page">
+    <JsonLd data={jsonLd} />
     {preview ? <LivePreview /> : null}
     <header className="header">
       <a className="header-creation" href={homeHref} data-transition={settings.brand}>{settings.ui.home}</a>

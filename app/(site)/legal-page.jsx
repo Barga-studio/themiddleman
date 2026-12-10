@@ -6,7 +6,10 @@ import styles from './legal-page.module.css';
 /** Titre et indexation d'une page légale, lus dans le CMS. */
 export async function legalMetadata(slug) {
  const [page, {settings}] = await Promise.all([getLegalPage(slug), getContent()]);
- return {title: `${page.title} — ${settings.brand}`, robots: page.provisional ? {index: false, follow: true} : undefined};
+ // Description : le début du premier paragraphe de la page.
+ const first = (page.sections?.[0]?.text ?? '').split(/\n\s*\n/u)[0].replace(/\s+/gu, ' ').trim();
+ const description = first.length > 155 ? `${first.slice(0, 154).replace(/\s\S*$/u, '')}…` : first || undefined;
+ return {title: `${page.title} — ${settings.brand}`, description, robots: page.provisional ? {index: false, follow: true} : undefined};
 }
 
 export default async function LegalPage({slug}) {
